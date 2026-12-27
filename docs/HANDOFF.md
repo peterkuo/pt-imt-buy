@@ -1,0 +1,43 @@
+# pt-imt-buy 接手紀錄
+
+## 專案定位與目前狀態（2026-12-28）
+
+- **產品名稱**：PT IMT & IMT Jovem Calc（中文：葡萄牙買房 IMT 與首購免稅）
+- **地區分類**：**(A) 類硬法規／硬格式地區限定 App**，`data-region="PT"`（Portugal：Continente + Açores & Madeira）
+- **目前版本**：`v001 · Beta`（`version.js` = `v001`；雙語 `[pt, en]`，不支援語系自動回退 `en`）
+- **發布狀態**：**已完成本機驗證、評審團 2.1 雙端放行與乾淨本機 `git commit`，待 GH 發布員統一建倉、推送、啟用 Pages 與投遞 `directory-queue`**（依 R181 單線解耦原則，本對話未執行 `gh repo create` 或 `git push`）。
+- **評審團 2.1 分數**：**93 / 100**（Round 1：87/100 → 修繕列印隱藏橫幅、50% 共購印花稅標籤、手機標籤換行與 4 顆膠囊 → Round 2：93/100，零 P0/P1，通過放行）。
+
+## 硬防線與自動化驗證紀錄
+
+- `node tools/icons.mjs` + `node tools/prepare-preview.mjs`：已產生 `icons/app-{180,192,512}.png` 與 `offline.html`（`v001`）。
+- `node --test tools/verify.mjs`：**20 / 20 通過**（含 `LAW_META`、`Date.UTC` `reviewDue` 檢查、2025/2026 IMT 級距與 IMT Jovem €324,058 / €330,539 / 超額 8% / 破頂失格 / 50% 共購 / Ilhas +25% / VPT 取大值 / 零尾差守恆、雙語回退、`offline.html` 白名單、18 語 `directory-names.json`、無孤兒控件）。
+- `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs . --strict`：**0 error / 0 warning**。
+- `node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs .`：**8 / 8 關全綠**（`1280×800`、`390×844`、`844×390` 無溢位與遮擋；`desktop shRatio ≈ 1.02`、`mobile shRatio ≈ 1.37`、`<header>` = `44px`）。
+
+## R040｜18 語系一句話自然簡介草稿（供 `webApps` 上架用）
+
+- `en`: Calculate Portugal property IMT brackets, 0.8% Imposto do Selo, and 2025–2026 IMT Jovem first-home exemption offline (PT).
+- `zh-TW`: 離線試算葡萄牙買房 IMT 累進稅率、0.8% 印花稅與 2025–2026 IMT Jovem 青年首購免稅（適用 PT）。
+- `zh-CN`: 离线估算葡萄牙购房 IMT 累进税率、0.8% 印花税与 2025–2026 IMT Jovem 青年首套免税（适用 PT）。
+- `ja`: ポルトガル不動産購入の IMT 累進税率・0.8% 印紙税・IMT Jovem 初回住宅免税をオフライン計算（PT）。
+- `ko`: 포르투갈 주택 매수 시 IMT 누진세율, 0.8% 인지세 및 2025–2026 IMT Jovem 첫 주택 면세를 오프라인으로 계산합니다 (PT).
+- `es`: Calcula sin conexión el IMT de compra en Portugal, el 0,8 % de Imposto do Selo y la exención IMT Jovem 2025–2026 (PT).
+- `pt`: Simule offline o IMT, 0,8% de Imposto do Selo e a isenção IMT Jovem 2025–2026 na compra de casa em Portugal (PT).
+- `fr`: Calculez hors ligne l'IMT immobilier au Portugal, le droit de timbre de 0,8 % et l'exonération IMT Jovem 2025–2026 (PT).
+- `de`: Berechnet Portugals Grunderwerbsteuer IMT, 0,8 % Stempelsteuer und IMT-Jovem-Befreiung 2025–2026 offline (PT).
+- `it`: Calcola offline l'IMT immobiliare in Portogallo, lo 0,8% di Imposto do Selo e l'esenzione IMT Jovem 2025–2026 (PT).
+- `ru`: Офлайн-расчёт налога IMT при покупке жилья в Португалии, 0,8% гербового сбора и льготы IMT Jovem 2025–2026 (PT).
+- `tr`: Portekiz konut alımında IMT dilimlerini, %0,8 damga vergisini ve 2025–2026 IMT Jovem muafiyetini çevrimdışı hesaplayın (PT).
+- `ar`: احسب ضريبة شراء العقار IMT في البرتغال وضريبة الدمغة 0.8% وإعفاء IMT Jovem 2025–2026 دون إنترنت (PT).
+- `hi`: पुर्तगाल में घर खरीदने पर IMT स्लैब, 0.8% स्टाम्प ड्यूटी और 2025–2026 IMT Jovem छूट की ऑफ़लाइन गणना करें (PT)।
+- `bn`: পর্তুগালে বাড়ি কেনার IMT ধাপ, ০.৮% স্ট্যাম্প শুল্ক ও ২০২৫–২০২৬ IMT Jovem ছাড় অফলাইনে হিসাব করুন (PT)।
+- `id`: Hitung IMT pembelian properti Portugal, bea meterai 0,8%, dan pembebasan IMT Jovem 2025–2026 secara offline (PT).
+- `vi`: Tính ngoại tuyến thuế mua nhà IMT Bồ Đào Nha, thuế tem 0,8% và miễn thuế IMT Jovem 2025–2026 (PT).
+- `th`: คำนวณภาษีซื้อบ้าน IMT โปรตุเกส อากรแสตมป์ 0.8% และสิทธิ์ยกเว้น IMT Jovem ปี 2025–2026 แบบออฟไลน์ (PT)
+
+## 轉正式版（摘 `Beta`）待辦
+
+1. 補齊全 18 語系 UI 文案並移除 `Beta` 標記。
+2. 依 `docs/PERSONA-QA.md` 進行黑盒假人實機／瀏覽器驗收。
+3. 每年 1 月葡萄牙 Orçamento do Estado 公布新 IMT 級距後，更新 `calc.js` 年表與 `LAW_META.reviewDue`。

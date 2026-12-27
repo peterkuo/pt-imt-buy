@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" data-region="PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="region" content="PT">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Portugal property purchase IMT progressive brackets, 0.8% Imposto do Selo, and 2025–2026 IMT Jovem (≤ 35 first-home exemption up to €324,058 / €330,539) offline calculator.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PT IMT &amp; IMT Jovem Calc">
+  <meta property="og:description" content="Calculate Portugal IMT, 0.8% Imposto do Selo, and IMT Jovem first-home exemption (2025–2026 Continente &amp; Islands) 100% offline.">
+  <title>PT IMT &amp; IMT Jovem Calc</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="PT">
+    <header class="app-header">
+      <div class="brand">
+        <div class="title-line">
+          <strong id="appTitle" data-text="appTitle">PT IMT &amp; IMT Jovem Calc</strong>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">PT · Portugal</span>
+        </div>
+        <span class="version-line" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+    </header>
+
+    <div id="lawReviewBanner" class="law-banner" role="status" hidden>
+      <svg class="banner-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 3 2 20h20L12 3Zm0 6v5m0 3.2h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span id="lawReviewText" data-text="lawReviewWarn"></span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button type="button" role="tab" aria-selected="true" aria-controls="panelInputs" data-tab="calc" data-text="tabCalc">Calculator</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="panelDetails" data-tab="details" data-text="tabBreakdown">Brackets &amp; Print</button>
+    </nav>
+
+    <div class="workspace" data-active-tab="calc">
+      <section id="panelHero" class="card hero-panel" aria-live="polite">
+        <div class="hero-top">
+          <span class="kicker" data-text="heroKicker">Total Purchase Tax (IMT + Stamp Duty)</span>
+          <span id="statusBadge" class="status-badge is-exempt" data-text="statusExempt">IMT Jovem · 100% Exempt</span>
+        </div>
+        <div class="hero-value-row">
+          <output id="totalTaxOutput" class="hero-amount num" for="priceInput vptInput" dir="ltr">€0.00</output>
+          <span id="savingsBadge" class="savings-pill" hidden></span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <span class="metric-label" data-text="metricImt">IMT</span>
+            <strong id="imtValue" class="metric-val num" dir="ltr">€0.00</strong>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label" data-text="metricIs">Imposto do Selo (0.8%)</span>
+            <strong id="isValue" class="metric-val num" dir="ltr">€0.00</strong>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label" data-text="metricTotalOutlay">Price + Taxes</span>
+            <strong id="totalWithTaxValue" class="metric-val num" dir="ltr">€300,000.00</strong>
+          </div>
+        </div>
+        <div id="notices" class="notices"></div>
+        <div class="action-bar">
+          <button id="share" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-text="share">Share</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span data-text="copySummary">Copy</span>
+          </button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+        </div>
+      </section>
+
+      <section id="panelInputs" class="card inputs-panel" aria-label="Purchase parameters">
+        <div class="split-row">
+          <div class="field-group">
+            <div class="field-label" data-text="yearLabel">Tax Year</div>
+            <div id="yearGroup" class="seg-row" role="radiogroup" aria-label="Tax Year">
+              <button type="button" class="seg-btn" data-year="2026" role="radio" aria-checked="true">
+                <span class="seg-main">2026</span>
+                <span class="seg-sub" data-text="year2026Sub">≤ €330,539</span>
+              </button>
+              <button type="button" class="seg-btn" data-year="2025" role="radio" aria-checked="false">
+                <span class="seg-main">2025</span>
+                <span class="seg-sub" data-text="year2025Sub">≤ €324,058</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label" data-text="territoryLabel">Territory</div>
+            <div id="territoryGroup" class="seg-row" role="radiogroup" aria-label="Territory">
+              <button type="button" class="seg-btn" data-territory="continente" role="radio" aria-checked="true">
+                <span class="seg-main" data-text="terrContinente">Continente</span>
+              </button>
+              <button type="button" class="seg-btn" data-territory="ilhas" role="radio" aria-checked="false">
+                <span class="seg-main" data-text="terrIlhas">Açores &amp; Madeira</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="priceInput" data-text="priceLabel">Purchase Price (€)</label>
+          <div class="input-box">
+            <span class="currency-prefix" aria-hidden="true">€</span>
+            <input id="priceInput" type="text" inputmode="decimal" size="1" autocomplete="off" spellcheck="false" value="300,000">
+            <button id="clearPrice" type="button" class="clear-btn" aria-label="Clear price">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="preset-row" role="group" aria-label="Quick price presets">
+            <button type="button" class="chip-btn" data-price="200000">€200k</button>
+            <button type="button" class="chip-btn" data-price="324058">€324k</button>
+            <button type="button" class="chip-btn" data-price="450000">€450k</button>
+            <button type="button" class="chip-btn" data-price="700000">€700k</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label" data-text="regimeLabel">Buyer &amp; Property Purpose</div>
+          <div id="regimeGroup" class="seg-row seg-3" role="radiogroup" aria-label="Buyer regime">
+            <button type="button" class="seg-btn" data-regime="jovem" role="radio" aria-checked="true">
+              <span class="seg-main" data-text="regJovem">IMT Jovem (≤ 35)</span>
+              <span class="seg-sub" data-text="regJovemSub">1st permanent home</span>
+            </button>
+            <button type="button" class="seg-btn" data-regime="hpp" role="radio" aria-checked="false">
+              <span class="seg-main" data-text="regHpp">Primary Home (HPP)</span>
+              <span class="seg-sub" data-text="regHppSub">Standard buyer</span>
+            </button>
+            <button type="button" class="seg-btn" data-regime="secondary" role="radio" aria-checked="false">
+              <span class="seg-main" data-text="regSecondary">2nd Home / Rental</span>
+              <span class="seg-sub" data-text="regSecondarySub">Non-primary residence</span>
+            </button>
+          </div>
+        </div>
+
+        <details id="advancedOptions" class="advanced-box">
+          <summary data-text="advSummary">Optional: VPT tax value &amp; 50% co-buyer split</summary>
+          <div class="adv-body">
+            <div class="field-group">
+              <label class="field-label" for="vptInput" data-text="vptLabel">Taxable Value — VPT (€, optional)</label>
+              <div class="input-box">
+                <span class="currency-prefix" aria-hidden="true">€</span>
+                <input id="vptInput" type="text" inputmode="decimal" size="1" autocomplete="off" spellcheck="false" placeholder="0">
+              </div>
+              <small class="muted" data-text="vptHint"></small>
+            </div>
+            <button id="halfShareToggle" type="button" class="toggle-row" role="switch" aria-checked="false">
+              <span class="toggle-copy">
+                <span class="toggle-title" data-text="halfShareLabel">Co-buyer 50% IMT Jovem split</span>
+                <span class="toggle-hint" data-text="halfShareHint"></span>
+              </span>
+              <span id="halfShareState" class="switch-pill" data-text="switchOff" aria-hidden="true">Off</span>
+            </button>
+          </div>
+        </details>
+      </section>
+
+      <section id="panelDetails" class="card details-panel" aria-label="Tax bracket breakdown">
+        <div class="details-head">
+          <h2 class="section-title" data-text="breakdownTitle">IMT &amp; Imposto do Selo Breakdown</h2>
+          <div class="rate-pills" dir="ltr">
+            <span class="rate-chip"><span data-text="metricEffective">Effective</span>: <strong id="effectiveRate" class="num">0.00%</strong></span>
+            <span class="rate-chip"><span data-text="metricMarginal">Marginal</span>: <strong id="marginalRate" class="num">0%</strong></span>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="band-table">
+            <thead>
+              <tr>
+                <th scope="col" data-text="colBand">Bracket / Base</th>
+                <th scope="col" class="num" data-text="colSlice">Taxable slice</th>
+                <th scope="col" class="num" data-text="colRate">Rate</th>
+                <th scope="col" class="num" data-text="colTax">Tax</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+
+        <div class="compare-block">
+          <h3 class="compare-title" data-text="compareTitle">Regime Comparison at This Value</h3>
+          <div class="compare-grid">
+            <div class="cmp-cell" data-cmp="jovem">
+              <span class="cmp-name" data-text="cmpJovem">IMT Jovem (≤ 35)</span>
+              <strong id="cmpJovemVal" class="cmp-val num" dir="ltr">€0.00</strong>
+            </div>
+            <div class="cmp-cell" data-cmp="hpp">
+              <span class="cmp-name" data-text="cmpHpp">Standard HPP</span>
+              <strong id="cmpHppVal" class="cmp-val num" dir="ltr">€0.00</strong>
+            </div>
+            <div class="cmp-cell" data-cmp="secondary">
+              <span class="cmp-name" data-text="cmpSec">2nd Home / Rental</span>
+              <strong id="cmpSecVal" class="cmp-val num" dir="ltr">€0.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="export-row">
+          <button id="printBtn" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6v-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span data-text="printBtn">Print / A4 PDF</span>
+          </button>
+          <button id="csvBtn" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-text="csvBtn">Export CSV</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog" class="dialog-header">
+      <h2 id="guide" data-text="help">Help &amp; Tax Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Portugal IMT &amp; IMT Jovem Rules (PT)</h3>
+      <p data-text="rulesBody1"></p>
+      <p data-text="rulesBody2"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="pt-imt-buy.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=pt-imt-buy&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" data-text="undo" hidden>Undo</button>
+  </div>
+</body>
+</html>
