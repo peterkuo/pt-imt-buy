@@ -41,3 +41,11 @@
 1. 補齊全 18 語系 UI 文案並移除 `Beta` 標記。
 2. 依 `docs/PERSONA-QA.md` 進行黑盒假人實機／瀏覽器驗收。
 3. 每年 1 月葡萄牙 Orçamento do Estado 公布新 IMT 級距後，更新 `calc.js` 年表與 `LAW_META.reviewDue`。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-27T19:02:35.958Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/pt-imt-buy（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/pt-imt-buy/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs pt-imt-buy --sync --queue` 投遞至 `webApps` 待合批收錄。
