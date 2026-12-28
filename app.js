@@ -106,30 +106,17 @@ function formatInputEur(cents) {
   if (!cents || cents <= 0) return '';
   const eur = cents / 100;
   const hasCents = cents % 100 !== 0;
-  return eur.toLocaleString('en-US', {
+  return eur.toLocaleString(activeLang() === 'pt' ? 'pt-PT' : 'en-US', {
+    useGrouping: false,
     minimumFractionDigits: hasCents ? 2 : 0,
     maximumFractionDigits: hasCents ? 2 : 0
   });
 }
 
-function parsePriceToCents(raw) {
-  const s = String(raw || '').trim();
-  if (!s) return 0;
-  // Support both "300,000.50" and European "300.000,50" gracefully
-  let cleaned = s.replace(/[^\d.,]/g, '');
-  if (!cleaned) return 0;
-  const lastComma = cleaned.lastIndexOf(',');
-  const lastDot = cleaned.lastIndexOf('.');
-  if (lastComma > lastDot && cleaned.length - lastComma - 1 <= 2) {
-    cleaned = cleaned.replace(/\./g, '').replace(',', '.');
-  } else if (lastDot > lastComma && cleaned.length - lastDot - 1 <= 2) {
-    cleaned = cleaned.replace(/,/g, '');
-  } else {
-    cleaned = cleaned.replace(/[.,]/g, '');
-  }
-  const num = Number(cleaned);
-  if (!Number.isFinite(num) || num <= 0) return 0;
-  return window.PtImtCalc.eurToCents(num, 0);
+const { parsePriceToCents } = window.PtImtCalc;
+
+function amountsValid() {
+  return state.priceCents > 0 && state.vptCents !== null;
 }
 
 function formatRateBps(bps) {
@@ -144,7 +131,12 @@ function formatPct(pct) {
 
 function sanitizeState(raw) {
   if (!raw || typeof raw !== 'object') return { ...DEFAULTS };
-  return window.PtImtCalc.normalizeInput(raw);
+  const next = window.PtImtCalc.normalizeInput(raw);
+  for (const key of ['priceCents', 'vptCents']) {
+    if (Object.hasOwn(raw, key) && (!Number.isInteger(raw[key]) || raw[key] < 0 ||
+        raw[key] > window.PtImtCalc.MAX_PRICE_CENTS)) next[key] = null;
+  }
+  return next;
 }
 
 function saveState() {
@@ -162,8 +154,8 @@ function loadInitialState() {
         taxYear: p.get('year') || DEFAULTS.taxYear,
         territory: p.get('terr') || DEFAULTS.territory,
         buyerRegime: p.get('regime') || DEFAULTS.buyerRegime,
-        priceEur: p.has('price') ? Number(p.get('price')) : DEFAULTS.priceCents / 100,
-        vptEur: p.has('vpt') ? Number(p.get('vpt')) : 0,
+        priceCents: p.has('price') ? parsePriceToCents(p.get('price')) : DEFAULTS.priceCents,
+        vptCents: p.has('vpt') ? parsePriceToCents(p.get('vpt')) : 0,
         jovemShare: p.get('share') === '50' ? 50 : 100
       });
     }
@@ -219,10 +211,27 @@ function syncControls() {
 
 function renderResult() {
   const t = activeMessages();
+  const invalid = !amountsValid();
+  priceInput.setAttribute('aria-invalid', String(!state.priceCents));
+  vptInput.setAttribute('aria-invalid', String(state.vptCents === null));
+  if (state.vptCents === null) el('advancedOptions').open = true;
+  for (const id of ['copySummary', 'share', 'printBtn', 'csvBtn']) el(id).disabled = invalid;
+  el('lawReviewBanner').hidden = !window.PtImtCalc.isLawReviewDue();
+  el('amountError').hidden = !invalid;
+  if (invalid) {
+    lastResult = null;
+    for (const id of ['totalTaxOutput', 'imtValue', 'isValue', 'totalWithTaxValue',
+      'effectiveRate', 'marginalRate', 'cmpJovemVal', 'cmpHppVal', 'cmpSecVal']) el(id).textContent = '—';
+    el('statusBadge').className = 'status-badge';
+    el('statusBadge').textContent = '—';
+    el('savingsBadge').hidden = true;
+    el('savingsBadge').textContent = '';
+    el('notices').replaceChildren();
+    el('breakdownBody').replaceChildren();
+    return;
+  }
   const res = window.PtImtCalc.calculatePtPropertyTax(state);
   lastResult = res;
-
-  el('lawReviewBanner').hidden = !window.PtImtCalc.isLawReviewDue();
 
   // Status badge
   const badge = el('statusBadge');
@@ -363,10 +372,8 @@ function renderResult() {
 
 function applyState(nextState, { syncInputs = false, save = true } = {}) {
   state = sanitizeState(nextState);
-  if (syncInputs) {
-    priceInput.value = formatInputEur(state.priceCents);
-    vptInput.value = formatInputEur(state.vptCents);
-  }
+  if (syncInputs && state.priceCents !== null) priceInput.value = formatInputEur(state.priceCents);
+  if (syncInputs && state.vptCents !== null) vptInput.value = formatInputEur(state.vptCents);
   if (save) saveState();
   syncControls();
   renderResult();
@@ -526,14 +533,16 @@ priceInput.oninput = () => {
 };
 
 priceInput.onblur = () => {
+  if (state.priceCents === null) return;
   priceInput.value = formatInputEur(state.priceCents);
 };
 
 vptInput.oninput = () => {
-  applyState({ ...state, vptCents: parsePriceToCents(vptInput.value) }, { syncInputs: false });
+  applyState({ ...state, vptCents: vptInput.value.trim() ? parsePriceToCents(vptInput.value) : 0 }, { syncInputs: false });
 };
 
 vptInput.onblur = () => {
+  if (state.vptCents === null) return;
   vptInput.value = formatInputEur(state.vptCents);
 };
 
@@ -552,6 +561,7 @@ el('halfShareToggle').onclick = () => {
 };
 
 el('share').onclick = async () => {
+  if (!amountsValid()) return;
   const t = activeMessages();
   const url = buildShareUrl();
   const summary = buildSummaryText(false);
@@ -566,7 +576,7 @@ el('share').onclick = async () => {
   await copyTextWithFallback(`${summary}\n${url}`, t.shareCopied);
 };
 
-el('copySummary').onclick = () => copyTextWithFallback(buildSummaryText(false), activeMessages().summaryCopied);
+el('copySummary').onclick = () => amountsValid() && copyTextWithFallback(buildSummaryText(false), activeMessages().summaryCopied);
 
 el('resetBtn').onclick = () => {
   const prev = { ...state };
@@ -574,8 +584,8 @@ el('resetBtn').onclick = () => {
   showToast(activeMessages().resetDone, { undoState: prev, durationMs: 3500 });
 };
 
-el('printBtn').onclick = () => window.print();
-el('csvBtn').onclick = () => exportCsv();
+el('printBtn').onclick = () => amountsValid() && window.print();
+el('csvBtn').onclick = () => amountsValid() && exportCsv();
 
 // Boot
 state = loadInitialState();

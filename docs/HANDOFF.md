@@ -1,5 +1,11 @@
 # pt-imt-buy 接手紀錄
 
+## v002 · Beta 房價解析與待實機
+
+[驗收範圍](../tools/test-profile.json)。房價不再剝除負號；錯誤時撤下總額、比較、級距，停用分享、複製、列印和 CSV。重開仍須更正，快選可恢復。核對 v001 儲存數字與原始憑證。實體主畫面操作與旋轉待驗。
+
+`node tools/prepare-preview.mjs`、`node --test tools/verify.mjs tools/amount.test.mjs`。22 測、嚴格掃描與煙霧八關通過。Chrome 桌機及手機模擬各 15 例與離線重開。仍待同版獨立複驗。
+
 ## 專案定位與目前狀態（2026-12-28）
 
 - **產品名稱**：PT IMT & IMT Jovem Calc（中文：葡萄牙買房 IMT 與首購免稅）

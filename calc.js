@@ -424,7 +424,20 @@
     };
   }
 
+  // Parse whole strings. Never discard a sign or round excess decimal places.
+  function parsePriceToCents(raw) {
+    const text = String(raw ?? '').trim();
+    const match = /^(\d+|[1-9]\d{0,2}(?:[ \u00a0\u202f]\d{3})+)(?:[,.](\d{1,2}))?$/.exec(text)
+      || /^([1-9]\d{0,2}(?:,\d{3})+)\.(\d{1,2})$/.exec(text)
+      || /^([1-9]\d{0,2}(?:\.\d{3})+),(\d{1,2})$/.exec(text);
+    if (!match) return null;
+    const euros = Number(match[1].replace(/[., \u00a0\u202f]/g, ''));
+    const cents = euros * 100 + Number((match[2] || '').padEnd(2, '0'));
+    return cents <= MAX_PRICE_CENTS ? cents : null;
+  }
+
   const api = {
+    parsePriceToCents,
     LAW_META,
     MAX_PRICE_EUR,
     MAX_PRICE_CENTS,

@@ -1,5 +1,7 @@
 # PT IMT & IMT Jovem Calc
 
+Enter prices as digits or space-separated groups with up to two decimal places, such as `450 000,50`. Check figures saved by v001 against the original documents, as that version could drop a minus sign.
+
 Offline calculator for **Portugal (PT)** residential property purchase taxes: progressive **IMT** (*Imposto Municipal sobre as Transmissões Onerosas de Imóveis*, CIMT Art. 17.º), **0.8% Imposto do Selo** (Verba 1.1 TGIS), and **2025–2026 IMT Jovem** (≤ 35 first-home exemption up to **€324,058** in 2025 / **€330,539** in 2026).
 
 > **Region Notice (`data-region="PT"`):** Designed exclusively for property purchases in Portugal (Mainland Continente & Autonomous Regions of Açores and Madeira, +25% bracket limits under Lei n.º 21/90). Local estimate only — not formal legal, tax, or notarial advice.

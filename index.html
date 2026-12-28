@@ -130,7 +130,7 @@
           <label class="field-label" for="priceInput" data-text="priceLabel">Purchase Price (€)</label>
           <div class="input-box">
             <span class="currency-prefix" aria-hidden="true">€</span>
-            <input id="priceInput" type="text" inputmode="decimal" size="1" autocomplete="off" spellcheck="false" value="300,000">
+            <input id="priceInput" type="text" inputmode="decimal" size="1" autocomplete="off" spellcheck="false" value="300000" aria-describedby="amountError">
             <button id="clearPrice" type="button" class="clear-btn" aria-label="Clear price">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
@@ -161,6 +161,7 @@
           </div>
         </div>
 
+          <p id="amountError" role="alert" data-text="amountError" hidden></p>
         <details id="advancedOptions" class="advanced-box">
           <summary data-text="advSummary">Optional: VPT tax value &amp; 50% co-buyer split</summary>
           <div class="adv-body">
@@ -168,7 +169,7 @@
               <label class="field-label" for="vptInput" data-text="vptLabel">Taxable Value — VPT (€, optional)</label>
               <div class="input-box">
                 <span class="currency-prefix" aria-hidden="true">€</span>
-                <input id="vptInput" type="text" inputmode="decimal" size="1" autocomplete="off" spellcheck="false" placeholder="0">
+                <input id="vptInput" type="text" inputmode="decimal" size="1" autocomplete="off" spellcheck="false" placeholder="0" aria-describedby="amountError">
               </div>
               <small class="muted" data-text="vptHint"></small>
             </div>
