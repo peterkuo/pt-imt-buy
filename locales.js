@@ -115,7 +115,8 @@ const messages = {
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
     "updateFailed": "Update failed. Try again when online.",
-    "shareTemplate": "PT Property Tax ({year} · {terr} · {regime})\nBase value: {base}\nIMT: {imt}\nImposto do Selo (0.8%): {is}\nTotal taxes: {total}"
+    "shareTemplate": "PT Property Tax ({year} · {terr} · {regime})\nBase value: {base}\nIMT: {imt}\nImposto do Selo (0.8%): {is}\nTotal taxes: {total}",
+    "shareApp": "Share this app"
   },
   "pt": {
     "name": "Português",
@@ -229,7 +230,8 @@ const messages = {
     "latest": "Já tem a versão mais recente.",
     "updated": "Atualização guardada. Será aplicada na próxima abertura.",
     "updateFailed": "Falha ao atualizar. Tente novamente com ligação.",
-    "shareTemplate": "Impostos Compra Imóvel PT ({year} · {terr} · {regime})\nValor base: {base}\nIMT: {imt}\nImposto do Selo (0,8%): {is}\nTotal impostos: {total}"
+    "shareTemplate": "Impostos Compra Imóvel PT ({year} · {terr} · {regime})\nValor base: {base}\nIMT: {imt}\nImposto do Selo (0,8%): {is}\nTotal impostos: {total}",
+    "shareApp": "Compartilhar este app"
   }
 };
 
