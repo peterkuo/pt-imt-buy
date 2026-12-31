@@ -1,0 +1,2501 @@
+<!doctype html>
+<html lang="en" data-region="PT">
+<head>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="region" content="PT">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Portugal property purchase IMT progressive brackets, 0.8% Imposto do Selo, and 2025–2026 IMT Jovem (≤ 35 first-home exemption up to €324,058 / €330,539) offline calculator.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PT IMT &amp; IMT Jovem Calc">
+  <meta property="og:description" content="Calculate Portugal IMT, 0.8% Imposto do Selo, and IMT Jovem first-home exemption (2025–2026 Continente &amp; Islands) 100% offline.">
+  <title>PT IMT &amp; IMT Jovem Calc</title>
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --surface-alt: #efede4;
+  --ink: #243028;
+  --ink-muted: #556359;
+  --accent: #345747;
+  --accent-ink: #ffffff;
+  --ok-bg: #e7f0ea;
+  --warn: #7a4f11;
+  --warn-bg: #faf0da;
+  --warn-line: #dfc58e;
+  --danger: #942b2b;
+  --danger-bg: #fae9e9;
+  --line: #dad8cd;
+  --radius: 12px;
+  --tap-min: 44px;
+  --top-gap: 32px;
+  font: 100%/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(24px, 3.5svh, 48px); }
+}
+@media (max-width: 600px) {
+  :root { --top-gap: 10px; }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 16px; }
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right))
+           max(18px, env(safe-area-inset-bottom))
+           max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+}
+
+main {
+  width: min(100%, 72rem);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.brand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+}
+
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.title-line strong {
+  font-size: 1.08rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.region-pill {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+
+.version-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.byline { opacity: 0.85; }
+
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+}
+
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: filter 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+button:active { filter: brightness(0.93); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #246454; outline-offset: 2px; }
+
+#help {
+  padding: 0 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.law-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.banner-ico { flex-shrink: 0; margin-top: 2px; }
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 14px;
+}
+
+.tabs button {
+  background: transparent;
+  min-height: var(--tap-min);
+  padding: 6px 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px #00000014;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Mobile semantic tab visibility */
+@media (max-width: 919px) {
+  .workspace[data-active-tab="calc"] .details-panel { display: none; }
+  .workspace[data-active-tab="details"] .inputs-panel { display: none; }
+}
+
+@media (min-width: 920px) {
+  .tabs { display: none; }
+  .workspace {
+    grid-template-columns: minmax(350px, 430px) minmax(0, 1fr);
+    grid-template-areas:
+      "inputs hero"
+      "inputs details";
+    gap: 14px 18px;
+    align-items: start;
+  }
+  .inputs-panel { grid-area: inputs; }
+  .hero-panel { grid-area: hero; }
+  .details-panel { grid-area: details; }
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kicker {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.status-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.status-badge.is-exempt { background: var(--ok-bg); color: var(--accent); }
+.status-badge.is-partial { background: var(--warn-bg); color: var(--warn); }
+.status-badge.is-lost { background: var(--danger-bg); color: var(--danger); }
+.status-badge.is-std { background: var(--surface-alt); color: var(--ink); }
+
+.hero-value-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-amount {
+  font-size: clamp(1.85rem, 4.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.savings-pill {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--ok-bg);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.savings-pill.is-extra {
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric-cell {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.metric-label {
+  font-size: 0.74rem;
+  line-height: 1.25;
+  color: var(--ink-muted);
+}
+
+.metric-val {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.notices:empty { display: none; }
+.notices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.notice-item {
+  font-size: 0.83rem;
+  line-height: 1.38;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+}
+
+.notice-item.is-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-left-color: var(--warn);
+}
+
+.notice-item.is-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-left-color: var(--danger);
+}
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-primary {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.btn-secondary {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--surface-alt);
+  border-color: var(--line);
+  font-weight: 600;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.btn-ico { flex-shrink: 0; }
+
+.split-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 480px) {
+  .split-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.seg-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.seg-3 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 420px) {
+  .seg-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 920px) {
+  .seg-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.seg-btn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  text-align: left;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.seg-btn[aria-checked="true"] {
+  background: var(--ok-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.seg-main {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.seg-sub {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  line-height: 1.25;
+}
+
+.seg-btn[aria-checked="true"] .seg-sub {
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px 6px 4px 12px;
+  min-width: 0;
+}
+
+.input-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #34574724;
+}
+
+.currency-prefix {
+  font-weight: 700;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.input-box input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 8px 4px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.clear-btn {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.preset-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.chip-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip-btn.is-active {
+  background: var(--ok-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.advanced-box {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 2px 12px;
+}
+
+.advanced-box summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.adv-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 4px 0 12px;
+}
+
+.muted {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.toggle-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+}
+
+.toggle-title { font-size: 0.86rem; font-weight: 600; }
+.toggle-hint { font-size: 0.76rem; color: var(--ink-muted); line-height: 1.3; }
+
+.switch-pill {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+}
+
+.toggle-row[aria-checked="true"] {
+  border-color: var(--accent);
+}
+
+.toggle-row[aria-checked="true"] .switch-pill {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.details-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.rate-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rate-chip {
+  font-size: 0.78rem;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+}
+
+.rate-chip strong { color: var(--ink); }
+
+.table-scroll {
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.band-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.band-table th,
+.band-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.band-table th {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.band-table th.num,
+.band-table td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.band-table tr.is-subtotal td {
+  font-weight: 700;
+  background: var(--bg);
+}
+
+.band-table tr.is-total td {
+  font-weight: 700;
+  background: var(--ok-bg);
+  color: var(--accent);
+  border-bottom: 0;
+}
+
+.band-table tr.is-muted td {
+  color: var(--ink-muted);
+}
+
+.compare-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.compare-title {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cmp-cell {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cmp-cell.is-current {
+  background: var(--ok-bg);
+  border-color: var(--accent);
+}
+
+.cmp-name {
+  font-size: 0.74rem;
+  line-height: 1.25;
+  color: var(--ink-muted);
+}
+
+.cmp-val { font-size: 0.92rem; font-weight: 700; }
+
+.export-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* Help dialog */
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+
+dialog::backdrop { background: #2430284d; }
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+dialog h2 { margin: 0; font-size: 1.15rem; }
+dialog h3 { margin: 1rem 0 0.3rem; font-size: 0.96rem; }
+dialog p { margin: 0.3rem 0; font-size: 0.9rem; line-height: 1.5; }
+
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 0.85rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.lang-row label { font-weight: 600; flex: 0 0 auto; }
+.lang-row #language { flex: 1 1 auto; min-width: min(7.4rem, 100%); max-width: 100%; }
+
+.help-section { margin-top: 0.75rem; }
+
+#update[hidden] { display: none; }
+#update {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  background: var(--surface-alt);
+}
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.9rem; }
+#offline { display: block; margin-top: 0.85rem; text-align: center; text-decoration: none; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-muted); }
+#pastVersions a, #allVersions {
+  display: flex; align-items: center; justify-content: center; font: inherit; color: inherit;
+  background: var(--surface-alt); text-decoration: none; padding: 8px 12px; border-radius: 12px;
+  min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation;
+}
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; }
+#allVersions { width: 100%; margin-top: 4px; }
+
+footer { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1rem; font-size: 0.9rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); }
+
+/* Toast popover (R098/R154) */
+#toast {
+  display: none;
+  position: fixed;
+  inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.9rem;
+  max-width: min(92vw, 26rem);
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px #00000033;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+#toast:popover-open,
+#toast.show {
+  display: inline-flex;
+  opacity: 1;
+}
+
+#toastUndo {
+  min-height: 32px;
+  min-width: 44px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean A4 print output regardless of active mobile tab (R161) */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  :root { background: #ffffff; color: #111111; }
+  body { padding: 0; display: block; background: #ffffff; }
+  main { width: 100%; display: block; }
+  #help, .tabs, .action-bar, .export-row, .preset-row, .clear-btn, dialog, #toast {
+    display: none !important;
+  }
+  .workspace {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+  .hero-panel, .inputs-panel, .details-panel {
+    display: grid !important;
+    border: 1px solid #cccccc;
+    break-inside: avoid;
+    background: #ffffff;
+  }
+  .disclaimer { margin-top: 10px; text-align: left; }
+}
+</style>
+</head>
+<body>
+  <main data-region="PT">
+    <header class="app-header">
+      <div class="brand">
+        <div class="title-line">
+          <strong id="appTitle" data-text="appTitle">PT IMT &amp; IMT Jovem Calc</strong>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">PT · Portugal</span>
+        </div>
+        <span class="version-line" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+    </header>
+
+    <div id="lawReviewBanner" class="law-banner" role="status" hidden>
+      <svg class="banner-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 3 2 20h20L12 3Zm0 6v5m0 3.2h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span id="lawReviewText" data-text="lawReviewWarn"></span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button type="button" role="tab" aria-selected="true" aria-controls="panelInputs" data-tab="calc" data-text="tabCalc">Calculator</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="panelDetails" data-tab="details" data-text="tabBreakdown">Brackets &amp; Print</button>
+    </nav>
+
+    <div class="workspace" data-active-tab="calc">
+      <section id="panelHero" class="card hero-panel" aria-live="polite">
+        <div class="hero-top">
+          <span class="kicker" data-text="heroKicker">Total Purchase Tax (IMT + Stamp Duty)</span>
+          <span id="statusBadge" class="status-badge is-exempt" data-text="statusExempt">IMT Jovem · 100% Exempt</span>
+        </div>
+        <div class="hero-value-row">
+          <output id="totalTaxOutput" class="hero-amount num" for="priceInput vptInput" dir="ltr">€0.00</output>
+          <span id="savingsBadge" class="savings-pill" hidden></span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <span class="metric-label" data-text="metricImt">IMT</span>
+            <strong id="imtValue" class="metric-val num" dir="ltr">€0.00</strong>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label" data-text="metricIs">Imposto do Selo (0.8%)</span>
+            <strong id="isValue" class="metric-val num" dir="ltr">€0.00</strong>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label" data-text="metricTotalOutlay">Price + Taxes</span>
+            <strong id="totalWithTaxValue" class="metric-val num" dir="ltr">€300,000.00</strong>
+          </div>
+        </div>
+        <div id="notices" class="notices"></div>
+        <div class="action-bar">
+          <button id="share" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-text="share">Share</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span data-text="copySummary">Copy</span>
+          </button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+        </div>
+      </section>
+
+      <section id="panelInputs" class="card inputs-panel" aria-label="Purchase parameters">
+        <div class="split-row">
+          <div class="field-group">
+            <div class="field-label" data-text="yearLabel">Tax Year</div>
+            <div id="yearGroup" class="seg-row" role="radiogroup" aria-label="Tax Year">
+              <button type="button" class="seg-btn" data-year="2026" role="radio" aria-checked="true">
+                <span class="seg-main">2026</span>
+                <span class="seg-sub" data-text="year2026Sub">≤ €330,539</span>
+              </button>
+              <button type="button" class="seg-btn" data-year="2025" role="radio" aria-checked="false">
+                <span class="seg-main">2025</span>
+                <span class="seg-sub" data-text="year2025Sub">≤ €324,058</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label" data-text="territoryLabel">Territory</div>
+            <div id="territoryGroup" class="seg-row" role="radiogroup" aria-label="Territory">
+              <button type="button" class="seg-btn" data-territory="continente" role="radio" aria-checked="true">
+                <span class="seg-main" data-text="terrContinente">Continente</span>
+              </button>
+              <button type="button" class="seg-btn" data-territory="ilhas" role="radio" aria-checked="false">
+                <span class="seg-main" data-text="terrIlhas">Açores &amp; Madeira</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="priceInput" data-text="priceLabel">Purchase Price (€)</label>
+          <div class="input-box">
+            <span class="currency-prefix" aria-hidden="true">€</span>
+            <input id="priceInput" type="text" inputmode="decimal" size="1" autocomplete="off" spellcheck="false" value="300000" aria-describedby="amountError">
+            <button id="clearPrice" type="button" class="clear-btn" aria-label="Clear price">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="preset-row" role="group" aria-label="Quick price presets">
+            <button type="button" class="chip-btn" data-price="200000">€200k</button>
+            <button type="button" class="chip-btn" data-price="324058">€324k</button>
+            <button type="button" class="chip-btn" data-price="450000">€450k</button>
+            <button type="button" class="chip-btn" data-price="700000">€700k</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label" data-text="regimeLabel">Buyer &amp; Property Purpose</div>
+          <div id="regimeGroup" class="seg-row seg-3" role="radiogroup" aria-label="Buyer regime">
+            <button type="button" class="seg-btn" data-regime="jovem" role="radio" aria-checked="true">
+              <span class="seg-main" data-text="regJovem">IMT Jovem (≤ 35)</span>
+              <span class="seg-sub" data-text="regJovemSub">1st permanent home</span>
+            </button>
+            <button type="button" class="seg-btn" data-regime="hpp" role="radio" aria-checked="false">
+              <span class="seg-main" data-text="regHpp">Primary Home (HPP)</span>
+              <span class="seg-sub" data-text="regHppSub">Standard buyer</span>
+            </button>
+            <button type="button" class="seg-btn" data-regime="secondary" role="radio" aria-checked="false">
+              <span class="seg-main" data-text="regSecondary">2nd Home / Rental</span>
+              <span class="seg-sub" data-text="regSecondarySub">Non-primary residence</span>
+            </button>
+          </div>
+        </div>
+
+          <p id="amountError" role="alert" data-text="amountError" hidden></p>
+        <details id="advancedOptions" class="advanced-box">
+          <summary data-text="advSummary">Optional: VPT tax value &amp; 50% co-buyer split</summary>
+          <div class="adv-body">
+            <div class="field-group">
+              <label class="field-label" for="vptInput" data-text="vptLabel">Taxable Value — VPT (€, optional)</label>
+              <div class="input-box">
+                <span class="currency-prefix" aria-hidden="true">€</span>
+                <input id="vptInput" type="text" inputmode="decimal" size="1" autocomplete="off" spellcheck="false" placeholder="0" aria-describedby="amountError">
+              </div>
+              <small class="muted" data-text="vptHint"></small>
+            </div>
+            <button id="halfShareToggle" type="button" class="toggle-row" role="switch" aria-checked="false">
+              <span class="toggle-copy">
+                <span class="toggle-title" data-text="halfShareLabel">Co-buyer 50% IMT Jovem split</span>
+                <span class="toggle-hint" data-text="halfShareHint"></span>
+              </span>
+              <span id="halfShareState" class="switch-pill" data-text="switchOff" aria-hidden="true">Off</span>
+            </button>
+          </div>
+        </details>
+      </section>
+
+      <section id="panelDetails" class="card details-panel" aria-label="Tax bracket breakdown">
+        <div class="details-head">
+          <h2 class="section-title" data-text="breakdownTitle">IMT &amp; Imposto do Selo Breakdown</h2>
+          <div class="rate-pills" dir="ltr">
+            <span class="rate-chip"><span data-text="metricEffective">Effective</span>: <strong id="effectiveRate" class="num">0.00%</strong></span>
+            <span class="rate-chip"><span data-text="metricMarginal">Marginal</span>: <strong id="marginalRate" class="num">0%</strong></span>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="band-table">
+            <thead>
+              <tr>
+                <th scope="col" data-text="colBand">Bracket / Base</th>
+                <th scope="col" class="num" data-text="colSlice">Taxable slice</th>
+                <th scope="col" class="num" data-text="colRate">Rate</th>
+                <th scope="col" class="num" data-text="colTax">Tax</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+
+        <div class="compare-block">
+          <h3 class="compare-title" data-text="compareTitle">Regime Comparison at This Value</h3>
+          <div class="compare-grid">
+            <div class="cmp-cell" data-cmp="jovem">
+              <span class="cmp-name" data-text="cmpJovem">IMT Jovem (≤ 35)</span>
+              <strong id="cmpJovemVal" class="cmp-val num" dir="ltr">€0.00</strong>
+            </div>
+            <div class="cmp-cell" data-cmp="hpp">
+              <span class="cmp-name" data-text="cmpHpp">Standard HPP</span>
+              <strong id="cmpHppVal" class="cmp-val num" dir="ltr">€0.00</strong>
+            </div>
+            <div class="cmp-cell" data-cmp="secondary">
+              <span class="cmp-name" data-text="cmpSec">2nd Home / Rental</span>
+              <strong id="cmpSecVal" class="cmp-val num" dir="ltr">€0.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="export-row">
+          <button id="printBtn" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6v-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span data-text="printBtn">Print / A4 PDF</span>
+          </button>
+          <button id="csvBtn" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-text="csvBtn">Export CSV</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog" class="dialog-header">
+      <h2 id="guide" data-text="help">Help &amp; Tax Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Portugal IMT &amp; IMT Jovem Rules (PT)</h3>
+      <p data-text="rulesBody1"></p>
+      <p data-text="rulesBody2"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <p data-text="fixedVersion"></p>
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=pt-imt-buy&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" data-text="undo" hidden>Undo</button>
+  </div>
+<script>
+const RELEASE = 'v002';
+</script>
+<script>
+'use strict';
+
+// (A)-class Portugal-specific tool: UI supports Portuguese (pt) + English (en).
+// Unsupported primary browser languages fall back to English per webapp-kit/languages.md.
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "PT IMT & IMT Jovem Calc",
+    "regionBadge": "PT · Portugal",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Tax Rules",
+    "close": "Close",
+    "lawReviewWarn": "Notice: The 2025–2026 tax table review date has passed. Check the latest Portuguese State Budget / AT circular before filing, though local estimates remain open below.",
+    "tabCalc": "Calculator",
+    "tabBreakdown": "Brackets & Print",
+    "heroKicker": "Total Purchase Tax (IMT + Stamp Duty)",
+    "statusExempt": "IMT Jovem · 100% Exempt",
+    "statusPartial": "IMT Jovem · Partial Relief",
+    "statusLost": "IMT Jovem · Cap Exceeded",
+    "statusHpp": "Standard Primary Home (HPP)",
+    "statusSecondary": "Secondary / Rental Home",
+    "metricImt": "IMT",
+    "metricIs": "Imposto do Selo (0.8%)",
+    "metricTotalOutlay": "Price + Taxes",
+    "metricEffective": "Effective tax rate",
+    "metricMarginal": "Top marginal rate",
+    "savingsBadge": "Saves {amount} vs. Standard HPP",
+    "extraVsHpp": "+{amount} vs. Primary Home (HPP)",
+    "yearLabel": "Tax Year (Orçamento do Estado)",
+    "year2025Sub": "IMT Jovem ≤ €324,058",
+    "year2026Sub": "IMT Jovem ≤ €330,539",
+    "territoryLabel": "Territory",
+    "terrContinente": "Mainland (Continente)",
+    "terrIlhas": "Açores & Madeira (+25%)",
+    "amountError": "Check the price and optional VPT. Use positive amounts up to €50 000 000 with at most two decimals, e.g. 450 000.50.",
+    "priceLabel": "Purchase Price (€)",
+    "clearPrice": "Clear price",
+    "regimeLabel": "Buyer & Property Purpose",
+    "regJovem": "IMT Jovem (≤ 35)",
+    "regJovemSub": "1st permanent home",
+    "regHpp": "Primary Home (HPP)",
+    "regHppSub": "Standard buyer",
+    "regSecondary": "2nd Home / Rental",
+    "regSecondarySub": "Non-primary residence",
+    "advSummary": "Optional: VPT tax value & 50% co-buyer split",
+    "vptLabel": "Taxable Value — VPT (€, optional)",
+    "vptHint": "AT taxes the higher of Purchase Price or VPT. Leave empty if VPT is lower.",
+    "halfShareLabel": "Co-buyer 50% IMT Jovem split",
+    "halfShareHint": "One buyer ≤ 35 eligible (50%) + one standard HPP co-buyer (50%).",
+    "switchOn": "On",
+    "switchOff": "Off",
+    "share": "Share",
+    "copySummary": "Copy",
+    "reset": "Reset",
+    "printBtn": "Print / A4 PDF",
+    "csvBtn": "Export CSV",
+    "breakdownTitle": "IMT & Imposto do Selo Breakdown",
+    "colBand": "Bracket / Base",
+    "colSlice": "Taxable slice",
+    "colRate": "Rate",
+    "colTax": "Tax",
+    "rowExempt": "IMT Jovem Exempt (≤ {cap})",
+    "rowFlat": "Flat rate on full value",
+    "rowCobuyerHpp": "Co-buyer 50% Standard HPP share",
+    "rowImtSubtotal": "Total IMT",
+    "rowIsRow": "Imposto do Selo (0.8% Verba 1.1)",
+    "rowIsExcess": "Imposto do Selo (0.8% on excess over {cap})",
+    "rowIsExempt": "Imposto do Selo (0.8% — Exempt)",
+    "rowGrandTotal": "Total Taxes Payable",
+    "compareTitle": "Regime Comparison at This Value",
+    "cmpJovem": "IMT Jovem (≤ 35)",
+    "cmpHpp": "Standard HPP",
+    "cmpSec": "2nd Home / Rental",
+    "noticeVpt": "Taxable base uses VPT ({vpt}), as it exceeds the purchase price.",
+    "noticeExempt": "Full exemption: 0% IMT and 0% Imposto do Selo up to {cap} ({year}).",
+    "noticePartial": "Partial exemption: 0% up to {cap}; 8% IMT + 0.8% Stamp Duty apply only to the excess above {cap}.",
+    "noticeLost": "Cliff-edge exceeded ({cap}): properties above this limit lose IMT Jovem completely and pay standard HPP flat rates + 0.8% Stamp Duty on the full value.",
+    "noticeHalf": "50/50 co-buyer split applied: 50% under IMT Jovem + 50% under Standard HPP (calculated on full property value).",
+    "disclaimerShort": "Portugal (PT) 2025–2026 local estimate only — not formal legal or tax advice. Based on Autoridade Tributária (AT) CIMT & OE 2025/2026 tables.",
+    "rulesHeading": "Portugal IMT & IMT Jovem Rules (PT)",
+    "rulesBody1": "IMT (Imposto Municipal sobre as Transmissões Onerosas de Imóveis) and Imposto do Selo (0.8%, Verba 1.1 TGIS) are calculated on the higher of the declared purchase price or the property's VPT (Valor Patrimonial Tributário).",
+    "rulesBody2": "IMT Jovem (Decreto-Lei n.º 48-A/2024) grants buyers aged ≤ 35 purchasing their first permanent primary residence (HPP) 100% exemption from both IMT and 0.8% Stamp Duty up to €324,058 (2025) / €330,539 (2026) in Mainland Portugal (+25% in Açores & Madeira). Between that cap and €648,022 (2025) / €660,982 (2026), 8% IMT and 0.8% Stamp Duty apply only to the excess. Above the upper cap, full standard HPP rates apply.",
+    "regionHeading": "Applicable Region & Disclaimer",
+    "regionNotice": "Built exclusively for residential property purchases in Portugal (PT). Results are for local estimation only and do not constitute formal legal, tax, or notarial advice. Verify eligibility, municipal exemptions, and final DUC values with the Autoridade Tributária e Aduaneira (AT) or a licensed solicitor/accountant.",
+    "shareCopied": "Result summary and link copied.",
+    "shareFailed": "Unable to share or copy automatically.",
+    "summaryCopied": "Tax breakdown copied to clipboard.",
+    "csvExported": "CSV exported (UTF-8 BOM).",
+    "resetDone": "Reset to default example (€300,000).",
+    "undo": "Undo",
+    "restored": "Previous values restored.",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "moreApps": "More apps by TaiOne ↗",
+    "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
+    "shareTemplate": "PT Property Tax ({year} · {terr} · {regime})\nBase value: {base}\nIMT: {imt}\nImposto do Selo (0.8%): {is}\nTotal taxes: {total}"
+  },
+  "pt": {
+    "name": "Português",
+    "appTitle": "Simulador IMT & IMT Jovem",
+    "regionBadge": "PT · Portugal",
+    "language": "Idioma",
+    "auto": "Automático",
+    "help": "Ajuda e Regras Fiscais",
+    "close": "Fechar",
+    "lawReviewWarn": "Aviso: A data de revisão das tabelas 2025–2026 foi ultrapassada. Confirme o Orçamento do Estado / Ofício-Circulado da AT mais recente antes da escritura.",
+    "tabCalc": "Simulador",
+    "tabBreakdown": "Escalões e PDF",
+    "heroKicker": "Total de Impostos na Compra (IMT + Selo)",
+    "statusExempt": "IMT Jovem · Isenção Total",
+    "statusPartial": "IMT Jovem · Isenção Parcial",
+    "statusLost": "IMT Jovem · Limite Ultrapassado",
+    "statusHpp": "Habitação Própria Permanente",
+    "statusSecondary": "Habitação Secundária / Arrend.",
+    "metricImt": "IMT",
+    "metricIs": "Imposto do Selo (0,8%)",
+    "metricTotalOutlay": "Preço + Impostos",
+    "metricEffective": "Taxa efetiva global",
+    "metricMarginal": "Taxa marginal máx.",
+    "savingsBadge": "Poupa {amount} face a HPP padrão",
+    "extraVsHpp": "+{amount} face a HPP padrão",
+    "yearLabel": "Ano Fiscal (Orçamento do Estado)",
+    "year2025Sub": "IMT Jovem ≤ 324.058 €",
+    "year2026Sub": "IMT Jovem ≤ 330.539 €",
+    "territoryLabel": "Localização do Imóvel",
+    "terrContinente": "Portugal Continental",
+    "terrIlhas": "Açores e Madeira (+25%)",
+    "amountError": "Verifique o preço e o VPT opcional. Use valores positivos até 50 000 000 € com até duas casas decimais, por exemplo 450 000,50.",
+    "priceLabel": "Valor de Aquisição (€)",
+    "clearPrice": "Limpar valor",
+    "regimeLabel": "Finalidade e Perfil do Comprador",
+    "regJovem": "IMT Jovem (≤ 35 anos)",
+    "regJovemSub": "1.ª habitação própria",
+    "regHpp": "HPP Padrão",
+    "regHppSub": "Habitação permanente",
+    "regSecondary": "Secundária / Arrend.",
+    "regSecondarySub": "Não permanente",
+    "advSummary": "Opções: VPT e compropriedade 50% IMT Jovem",
+    "vptLabel": "Valor Patrimonial Tributário — VPT (€, opcional)",
+    "vptHint": "O imposto incide sobre o maior entre o preço e o VPT. Deixe vazio se o VPT for inferior.",
+    "halfShareLabel": "Compropriedade (50% elegível IMT Jovem)",
+    "halfShareHint": "Um comprador ≤ 35 anos elegível (50%) + outro comprador em regime HPP padrão (50%).",
+    "switchOn": "Ativo",
+    "switchOff": "Desligado",
+    "share": "Partilhar",
+    "copySummary": "Copiar",
+    "reset": "Repor",
+    "printBtn": "Imprimir / PDF A4",
+    "csvBtn": "Exportar CSV",
+    "breakdownTitle": "Discriminação do IMT e Imposto do Selo",
+    "colBand": "Escalão / Base",
+    "colSlice": "Parcela tributável",
+    "colRate": "Taxa",
+    "colTax": "Imposto",
+    "rowExempt": "Isenção IMT Jovem (≤ {cap})",
+    "rowFlat": "Taxa única sobre o valor total",
+    "rowCobuyerHpp": "Quota 50% comproprietário (HPP padrão)",
+    "rowImtSubtotal": "Subtotal IMT",
+    "rowIsRow": "Imposto do Selo (0,8% Verba 1.1)",
+    "rowIsExcess": "Imposto do Selo (0,8% sobre excesso de {cap})",
+    "rowIsExempt": "Imposto do Selo (0,8% — Isento)",
+    "rowGrandTotal": "Total de Impostos a Pagar",
+    "compareTitle": "Comparação por Regime neste Valor",
+    "cmpJovem": "IMT Jovem (≤ 35)",
+    "cmpHpp": "HPP Padrão",
+    "cmpSec": "Secundária / Arrend.",
+    "noticeVpt": "Base tributável ajustada para o VPT ({vpt}), por ser superior ao preço declarado.",
+    "noticeExempt": "Isenção total: 0 € de IMT e 0 € de Imposto do Selo até {cap} ({year}).",
+    "noticePartial": "Isenção parcial: 0% até {cap}; 8% de IMT e 0,8% de Imposto do Selo incidem apenas sobre o excesso acima de {cap}.",
+    "noticeLost": "Limite máximo ultrapassado ({cap}): acima deste patamar perde-se o IMT Jovem e aplicam-se as taxas únicas de HPP + 0,8% de Selo sobre todo o imóvel.",
+    "noticeHalf": "Regime misto 50/50 aplicado: 50% com benefício IMT Jovem + 50% pela tabela HPP padrão (sobre o valor global).",
+    "disclaimerShort": "Simulação local para Portugal (PT) 2025–2026 — apenas informativa, sem valor de aconselhamento jurídico ou fiscal. Fonte: Autoridade Tributária (AT), CIMT e OE 2025/2026.",
+    "rulesHeading": "Regras do IMT e IMT Jovem (Portugal)",
+    "rulesBody1": "O IMT (Imposto Municipal sobre as Transmissões Onerosas de Imóveis) e o Imposto do Selo (0,8%, Verba 1.1 da TGIS) incidem sobre o maior valor entre o preço de compra e o VPT (Valor Patrimonial Tributário).",
+    "rulesBody2": "O IMT Jovem (Decreto-Lei n.º 48-A/2024) concede isenção de 100% de IMT e de Imposto do Selo na compra da primeira habitação própria e permanente (HPP) por jovens até aos 35 anos até 324.058 € (2025) ou 330.539 € (2026) no Continente (+25% nos Açores e Madeira). Entre esse limite e 648.022 € (2025) / 660.982 € (2026), tributa-se apenas o excesso a 8% (IMT) e 0,8% (Selo). Acima do teto máximo aplica-se a tabela geral HPP.",
+    "regionHeading": "Âmbito Territorial e Aviso Legal",
+    "regionNotice": "Ferramenta dedicada exclusivamente à compra de imóveis habitacionais em Portugal (PT). Os resultados destinam-se apenas a estimativa local e não substituem parecer fiscal, jurídico ou notarial. Confirme enquadramento, isenções e DUC junto da Autoridade Tributária e Aduaneira (AT) ou solicitador/contabilista.",
+    "shareCopied": "Resumo e ligação copiados.",
+    "shareFailed": "Não foi possível partilhar ou copiar.",
+    "summaryCopied": "Resumo dos impostos copiado.",
+    "csvExported": "CSV exportado (UTF-8 BOM).",
+    "resetDone": "Valores repostos (300.000 €).",
+    "undo": "Anular",
+    "restored": "Valores anteriores restaurados.",
+    "pastTitle": "Histórico de versões",
+    "pastCurrent": "Versão atual",
+    "pastHint": "Abra uma versão fixa num novo separador com definições próprias ou transfira o ficheiro HTML. A versão atual mantém-se inalterada.",
+    "openPast": "Abrir",
+    "savePast": "Transferir",
+    "pastAll": "Mostrar todas as versões",
+    "pastLoading": "A carregar…",
+    "pastEmpty": "Sem versões anteriores disponíveis.",
+    "pastUnavailable": "Ligue-se à internet e reabra o histórico de versões para tentar novamente.",
+    "installApple": "No Safari, toque em Partilhar → Adicionar ao ecrã principal → Adicionar.",
+    "installAndroid": "No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar ao ecrã principal e siga as instruções.",
+    "download": "Transferir HTML offline",
+    "browserUpdates": "O navegador verifica atualizações sempre que abre esta página.",
+    "updates": "Para atualizar a app instalada, toque em «Procurar e instalar atualizações». A nova versão aplica-se na próxima abertura.",
+    "downloadHelp": "Guarda a versão atual como ficheiro HTML offline. Não atualiza a app instalada. Transfira novamente após atualizar.",
+    "fixedVersion": "O ficheiro HTML nunca se atualiza sozinho, mesmo com internet. Transfira novamente para obter uma versão mais recente.",
+    "author": "TaiOne soa como Taiwan. Se estas pequenas ferramentas facilitarem o seu dia, espero que também aproximem Taiwan um pouco mais de si.",
+    "feedback": "Reportar problema / sugestão / pedido",
+    "moreApps": "Mais apps de TaiOne ↗",
+    "moreAppsAria": "Mais apps de TaiOne (abre num novo separador)",
+    "checkUpdate": "Procurar e instalar atualizações",
+    "checking": "A verificar…",
+    "latest": "Já tem a versão mais recente.",
+    "updated": "Atualização guardada. Será aplicada na próxima abertura.",
+    "updateFailed": "Falha ao atualizar. Tente novamente com ligação.",
+    "shareTemplate": "Impostos Compra Imóvel PT ({year} · {terr} · {regime})\nValor base: {base}\nIMT: {imt}\nImposto do Selo (0,8%): {is}\nTotal impostos: {total}"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Portugal Property Purchase Tax Engine:
+// - IMT (Imposto Municipal sobre as Transmissões Onerosas de Imóveis), CIMT Art. 17.º
+// - Imposto do Selo (Verba 1.1 TGIS: 0.8%)
+// - IMT Jovem (Decreto-Lei n.º 48-A/2024, Orçamento do Estado 2025 & 2026)
+// - Mainland (Continente) & Autonomous Regions (Açores e Madeira, +25% bracket limits, Lei n.º 21/90)
+// All monetary calculations run in integer Euro cents (1 EUR = 100 cents) to prevent floating-point drift.
+
+(function (root) {
+  const LAW_META = Object.freeze({
+    region: 'PT',
+    taxYear: '2025-2026',
+    effectiveFrom: '2025-01-01',
+    reviewDue: '2027-01-01',
+    authority: 'Autoridade Tributária e Aduaneira (AT)',
+    officialUrl: 'https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/codigo-do-imt-indice.aspx'
+  });
+
+  const MAX_PRICE_EUR = 50_000_000;
+  const MAX_PRICE_CENTS = MAX_PRICE_EUR * 100;
+  const IMPOSTO_SELO_BPS = 80; // 0.8%
+
+  // Continente progressive & flat brackets in EUR; rates in basis points (100 bps = 1%).
+  // For Autonomous Regions (Açores & Madeira), statutory limits are +25% rounded to nearest EUR.
+  const CONTINENTE_TABLES = Object.freeze({
+    '2025': Object.freeze({
+      sourceNote: 'OE 2025 · Ofício-Circulado n.º 40128/2025',
+      jovemFullCapEur: 324058,
+      jovemPartialCapEur: 648022,
+      hpp: Object.freeze([
+        { fromEur: 0, toEur: 104261, rateBps: 0, flat: false },
+        { fromEur: 104261, toEur: 142618, rateBps: 200, flat: false },
+        { fromEur: 142618, toEur: 194458, rateBps: 500, flat: false },
+        { fromEur: 194458, toEur: 324058, rateBps: 700, flat: false },
+        { fromEur: 324058, toEur: 648022, rateBps: 800, flat: false },
+        { fromEur: 648022, toEur: 1128287, rateBps: 600, flat: true },
+        { fromEur: 1128287, toEur: Infinity, rateBps: 750, flat: true }
+      ]),
+      secondary: Object.freeze([
+        { fromEur: 0, toEur: 104261, rateBps: 100, flat: false },
+        { fromEur: 104261, toEur: 142618, rateBps: 200, flat: false },
+        { fromEur: 142618, toEur: 194458, rateBps: 500, flat: false },
+        { fromEur: 194458, toEur: 324058, rateBps: 700, flat: false },
+        { fromEur: 324058, toEur: 621501, rateBps: 800, flat: false },
+        { fromEur: 621501, toEur: 1128287, rateBps: 600, flat: true },
+        { fromEur: 1128287, toEur: Infinity, rateBps: 750, flat: true }
+      ])
+    }),
+    '2026': Object.freeze({
+      sourceNote: 'OE 2026 · Portal das Finanças',
+      jovemFullCapEur: 330539,
+      jovemPartialCapEur: 660982,
+      hpp: Object.freeze([
+        { fromEur: 0, toEur: 106346, rateBps: 0, flat: false },
+        { fromEur: 106346, toEur: 145470, rateBps: 200, flat: false },
+        { fromEur: 145470, toEur: 198347, rateBps: 500, flat: false },
+        { fromEur: 198347, toEur: 330539, rateBps: 700, flat: false },
+        { fromEur: 330539, toEur: 660982, rateBps: 800, flat: false },
+        { fromEur: 660982, toEur: 1150853, rateBps: 600, flat: true },
+        { fromEur: 1150853, toEur: Infinity, rateBps: 750, flat: true }
+      ]),
+      secondary: Object.freeze([
+        { fromEur: 0, toEur: 106346, rateBps: 100, flat: false },
+        { fromEur: 106346, toEur: 145470, rateBps: 200, flat: false },
+        { fromEur: 145470, toEur: 198347, rateBps: 500, flat: false },
+        { fromEur: 198347, toEur: 330539, rateBps: 700, flat: false },
+        { fromEur: 330539, toEur: 633931, rateBps: 800, flat: false },
+        { fromEur: 633931, toEur: 1150853, rateBps: 600, flat: true },
+        { fromEur: 1150853, toEur: Infinity, rateBps: 750, flat: true }
+      ])
+    })
+  });
+
+  function scaleEur(eur, territory) {
+    if (!Number.isFinite(eur)) return Infinity;
+    return territory === 'ilhas' ? Math.round(eur * 1.25) : eur;
+  }
+
+  function buildBrackets(taxYear, territory, kind) {
+    const yearKey = taxYear === '2025' ? '2025' : '2026';
+    const terrKey = territory === 'ilhas' ? 'ilhas' : 'continente';
+    const base = CONTINENTE_TABLES[yearKey];
+    const source = kind === 'secondary' ? base.secondary : base.hpp;
+    return {
+      year: yearKey,
+      territory: terrKey,
+      sourceNote: base.sourceNote,
+      jovemFullCapCents: scaleEur(base.jovemFullCapEur, terrKey) * 100,
+      jovemPartialCapCents: scaleEur(base.jovemPartialCapEur, terrKey) * 100,
+      bands: source.map(b => ({
+        fromCents: scaleEur(b.fromEur, terrKey) * 100,
+        toCents: b.toEur === Infinity ? Infinity : scaleEur(b.toEur, terrKey) * 100,
+        rateBps: b.rateBps,
+        flat: b.flat
+      }))
+    };
+  }
+
+  function parseIsoDateUtcMs(isoStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoStr || '').trim());
+    if (!m) return NaN;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  function isLawReviewDue(nowMs = Date.now()) {
+    const dueMs = parseIsoDateUtcMs(LAW_META.reviewDue);
+    if (!Number.isFinite(dueMs)) return false;
+    return Number(nowMs) >= dueMs;
+  }
+
+  function clampCents(value, fallbackCents = 0) {
+    const num = Number(value);
+    if (!Number.isFinite(num)) return fallbackCents;
+    return Math.min(MAX_PRICE_CENTS, Math.max(0, Math.round(num)));
+  }
+
+  function eurToCents(eurValue, fallbackCents = 0) {
+    const num = Number(eurValue);
+    if (!Number.isFinite(num)) return fallbackCents;
+    return clampCents(Math.round(num * 100), fallbackCents);
+  }
+
+  function computeStandardImt(baseCents, bands) {
+    if (baseCents <= 0) {
+      return {
+        imtCents: 0,
+        marginalBps: bands[0]?.rateBps ?? 0,
+        isFlat: false,
+        rows: bands.filter(b => !b.flat).map(b => ({
+          fromCents: b.fromCents,
+          toCents: b.toCents,
+          taxableCents: 0,
+          rateBps: b.rateBps,
+          taxCents: 0,
+          kind: 'band'
+        }))
+      };
+    }
+
+    const activeBand = bands.find(b => baseCents > b.fromCents && baseCents <= b.toCents) || bands[bands.length - 1];
+    if (activeBand.flat) {
+      const imtCents = Math.round((baseCents * activeBand.rateBps) / 10000);
+      return {
+        imtCents,
+        marginalBps: activeBand.rateBps,
+        isFlat: true,
+        rows: [{
+          fromCents: 0,
+          toCents: activeBand.toCents,
+          taxableCents: baseCents,
+          rateBps: activeBand.rateBps,
+          taxCents: imtCents,
+          kind: 'flat'
+        }]
+      };
+    }
+
+    const progBands = bands.filter(b => !b.flat);
+    const rows = [];
+    let rawSum = 0;
+    let lastActiveIdx = -1;
+    for (let i = 0; i < progBands.length; i++) {
+      const b = progBands[i];
+      const taxableCents = baseCents > b.fromCents
+        ? Math.max(0, Math.min(baseCents, b.toCents) - b.fromCents)
+        : 0;
+      const taxCents = Math.round((taxableCents * b.rateBps) / 10000);
+      if (taxableCents > 0) lastActiveIdx = i;
+      rawSum += taxCents;
+      rows.push({
+        fromCents: b.fromCents,
+        toCents: b.toCents,
+        taxableCents,
+        rateBps: b.rateBps,
+        taxCents,
+        kind: 'band'
+      });
+    }
+
+    // Reconcile against AT continuous formula (Base * rate - parcela) only if sub-euro cents caused 1c rounding drift
+    let parcelCents = 0;
+    for (let i = 0; i < progBands.length; i++) {
+      const b = progBands[i];
+      if (baseCents <= b.toCents) {
+        const expected = Math.round((baseCents * b.rateBps) / 10000) - parcelCents;
+        const diff = expected - rawSum;
+        if (diff !== 0 && lastActiveIdx >= 0) {
+          rows[lastActiveIdx].taxCents += diff;
+          rawSum += diff;
+        }
+        break;
+      }
+      const nextRate = progBands[i + 1] ? progBands[i + 1].rateBps : b.rateBps;
+      parcelCents += Math.round((b.toCents * (nextRate - b.rateBps)) / 10000);
+    }
+
+    return {
+      imtCents: Math.max(0, rawSum),
+      marginalBps: activeBand.rateBps,
+      isFlat: false,
+      rows
+    };
+  }
+
+  function computeSingleJovem(baseCents, table) {
+    const fullCap = table.jovemFullCapCents;
+    const partialCap = table.jovemPartialCapCents;
+
+    if (baseCents <= 0) {
+      return {
+        status: 'exempt',
+        imtCents: 0,
+        isCents: 0,
+        isTaxableBaseCents: 0,
+        marginalBps: 0,
+        rows: [{
+          fromCents: 0,
+          toCents: fullCap,
+          taxableCents: 0,
+          rateBps: 0,
+          taxCents: 0,
+          kind: 'exempt'
+        }]
+      };
+    }
+
+    if (baseCents <= fullCap) {
+      return {
+        status: 'exempt',
+        imtCents: 0,
+        isCents: 0,
+        isTaxableBaseCents: 0,
+        marginalBps: 0,
+        rows: [{
+          fromCents: 0,
+          toCents: fullCap,
+          taxableCents: baseCents,
+          rateBps: 0,
+          taxCents: 0,
+          kind: 'exempt'
+        }]
+      };
+    }
+
+    if (baseCents <= partialCap) {
+      const excessCents = baseCents - fullCap;
+      const imtCents = Math.round((excessCents * 800) / 10000);
+      const isCents = Math.round((excessCents * IMPOSTO_SELO_BPS) / 10000);
+      return {
+        status: 'partial',
+        imtCents,
+        isCents,
+        isTaxableBaseCents: excessCents,
+        marginalBps: 800,
+        rows: [
+          {
+            fromCents: 0,
+            toCents: fullCap,
+            taxableCents: fullCap,
+            rateBps: 0,
+            taxCents: 0,
+            kind: 'exempt'
+          },
+          {
+            fromCents: fullCap,
+            toCents: partialCap,
+            taxableCents: excessCents,
+            rateBps: 800,
+            taxCents: imtCents,
+            kind: 'band'
+          }
+        ]
+      };
+    }
+
+    // Above partialCap: IMT Jovem eligibility is lost completely -> standard HPP flat rate + full 0.8% IS
+    const hppRes = computeStandardImt(baseCents, table.bands);
+    const isCents = Math.round((baseCents * IMPOSTO_SELO_BPS) / 10000);
+    return {
+      status: 'lost',
+      imtCents: hppRes.imtCents,
+      isCents,
+      isTaxableBaseCents: baseCents,
+      marginalBps: hppRes.marginalBps,
+      rows: hppRes.rows
+    };
+  }
+
+  function normalizeInput(input = {}) {
+    const taxYear = input.taxYear === '2025' ? '2025' : '2026';
+    const territory = input.territory === 'ilhas' ? 'ilhas' : 'continente';
+    const buyerRegime = ['jovem', 'hpp', 'secondary'].includes(input.buyerRegime) ? input.buyerRegime : 'jovem';
+    const priceCents = input.priceCents !== undefined
+      ? clampCents(input.priceCents, 0)
+      : eurToCents(input.priceEur ?? 300000, 0);
+    const vptCents = input.vptCents !== undefined
+      ? clampCents(input.vptCents, 0)
+      : eurToCents(input.vptEur ?? 0, 0);
+    const jovemShare = Number(input.jovemShare) === 50 ? 50 : 100;
+    return { taxYear, territory, buyerRegime, priceCents, vptCents, jovemShare };
+  }
+
+  function calculatePtPropertyTax(rawInput = {}) {
+    const cfg = normalizeInput(rawInput);
+    const taxableBaseCents = Math.max(cfg.priceCents, cfg.vptCents);
+    const vptApplied = cfg.vptCents > cfg.priceCents && cfg.vptCents > 0;
+
+    const hppTable = buildBrackets(cfg.taxYear, cfg.territory, 'hpp');
+    const secTable = buildBrackets(cfg.taxYear, cfg.territory, 'secondary');
+
+    const hppStd = computeStandardImt(taxableBaseCents, hppTable.bands);
+    const hppIsCents = Math.round((taxableBaseCents * IMPOSTO_SELO_BPS) / 10000);
+    const hppTotalTaxCents = hppStd.imtCents + hppIsCents;
+
+    const secStd = computeStandardImt(taxableBaseCents, secTable.bands);
+    const secIsCents = hppIsCents;
+    const secTotalTaxCents = secStd.imtCents + secIsCents;
+
+    const jovemSingle = computeSingleJovem(taxableBaseCents, hppTable);
+    const jovemFullTotalCents = jovemSingle.imtCents + jovemSingle.isCents;
+
+    let imtCents = 0;
+    let isCents = 0;
+    let isTaxableBaseCents = taxableBaseCents;
+    let marginalBps = 0;
+    let rows = [];
+    let jovemStatus = 'na';
+
+    if (cfg.buyerRegime === 'secondary') {
+      imtCents = secStd.imtCents;
+      isCents = secIsCents;
+      marginalBps = secStd.marginalBps;
+      rows = secStd.rows;
+    } else if (cfg.buyerRegime === 'hpp') {
+      imtCents = hppStd.imtCents;
+      isCents = hppIsCents;
+      marginalBps = hppStd.marginalBps;
+      rows = hppStd.rows;
+    } else {
+      jovemStatus = jovemSingle.status;
+      if (cfg.jovemShare === 50 && jovemSingle.status !== 'lost') {
+        // 50% eligible buyer + 50% standard HPP buyer
+        const jImt = Math.round(jovemSingle.imtCents / 2);
+        const hImt = Math.round(hppStd.imtCents / 2);
+        const jIs = Math.round(jovemSingle.isCents / 2);
+        const hIs = Math.round(hppIsCents / 2);
+        imtCents = jImt + hImt;
+        isCents = jIs + hIs;
+        isTaxableBaseCents = Math.round((jovemSingle.isTaxableBaseCents + taxableBaseCents) / 2);
+        marginalBps = Math.max(jovemSingle.marginalBps, hppStd.marginalBps);
+        // Scale displayed rows cleanly by 50% split summary: keep full bracket view annotated or blended
+        rows = jovemSingle.rows.map(r => ({
+          ...r,
+          taxCents: Math.round(r.taxCents / 2)
+        }));
+        const sumJ = rows.reduce((a, r) => a + r.taxCents, 0);
+        const hppPartImt = imtCents - sumJ;
+        if (hppPartImt > 0) {
+          rows.push({
+            fromCents: 0,
+            toCents: taxableBaseCents,
+            taxableCents: taxableBaseCents,
+            rateBps: hppStd.marginalBps,
+            taxCents: hppPartImt,
+            kind: 'cobuyer_hpp'
+          });
+        }
+      } else {
+        imtCents = jovemSingle.imtCents;
+        isCents = jovemSingle.isCents;
+        isTaxableBaseCents = jovemSingle.isTaxableBaseCents;
+        marginalBps = jovemSingle.marginalBps;
+        rows = jovemSingle.rows;
+      }
+    }
+
+    const totalTaxCents = imtCents + isCents;
+    const totalOutlayCents = cfg.priceCents + totalTaxCents;
+    const effectiveRatePct = taxableBaseCents > 0 ? (totalTaxCents / taxableBaseCents) * 100 : 0;
+    const imtEffectivePct = taxableBaseCents > 0 ? (imtCents / taxableBaseCents) * 100 : 0;
+    const savingsVsHppCents = Math.max(0, hppTotalTaxCents - totalTaxCents);
+
+    const notices = [];
+    if (vptApplied) notices.push('vpt_override');
+    if (cfg.buyerRegime === 'jovem') {
+      if (jovemStatus === 'exempt' && taxableBaseCents > 0) {
+        notices.push('jovem_full_exempt');
+      } else if (jovemStatus === 'partial') {
+        notices.push('jovem_partial_exempt');
+      } else if (jovemStatus === 'lost') {
+        notices.push('jovem_lost_cap');
+      }
+      if (cfg.jovemShare === 50 && jovemStatus !== 'lost' && taxableBaseCents > 0) {
+        notices.push('jovem_half_share');
+      }
+    }
+
+    return {
+      config: cfg,
+      lawMeta: LAW_META,
+      sourceNote: hppTable.sourceNote,
+      jovemFullCapCents: hppTable.jovemFullCapCents,
+      jovemPartialCapCents: hppTable.jovemPartialCapCents,
+      taxableBaseCents,
+      vptApplied,
+      imtCents,
+      isCents,
+      isTaxableBaseCents,
+      totalTaxCents,
+      totalOutlayCents,
+      effectiveRatePct,
+      imtEffectivePct,
+      marginalBps,
+      jovemStatus,
+      savingsVsHppCents,
+      rows,
+      comparison: {
+        jovem: { imtCents: jovemSingle.imtCents, isCents: jovemSingle.isCents, totalTaxCents: jovemFullTotalCents },
+        hpp: { imtCents: hppStd.imtCents, isCents: hppIsCents, totalTaxCents: hppTotalTaxCents },
+        secondary: { imtCents: secStd.imtCents, isCents: secIsCents, totalTaxCents: secTotalTaxCents }
+      },
+      notices
+    };
+  }
+
+  // Parse whole strings. Never discard a sign or round excess decimal places.
+  function parsePriceToCents(raw) {
+    const text = String(raw ?? '').trim();
+    const match = /^(\d+|[1-9]\d{0,2}(?:[ \u00a0\u202f]\d{3})+)(?:[,.](\d{1,2}))?$/.exec(text)
+      || /^([1-9]\d{0,2}(?:,\d{3})+)\.(\d{1,2})$/.exec(text)
+      || /^([1-9]\d{0,2}(?:\.\d{3})+),(\d{1,2})$/.exec(text);
+    if (!match) return null;
+    const euros = Number(match[1].replace(/[., \u00a0\u202f]/g, ''));
+    const cents = euros * 100 + Number((match[2] || '').padEnd(2, '0'));
+    return cents <= MAX_PRICE_CENTS ? cents : null;
+  }
+
+  const api = {
+    parsePriceToCents,
+    LAW_META,
+    MAX_PRICE_EUR,
+    MAX_PRICE_CENTS,
+    IMPOSTO_SELO_BPS,
+    parseIsoDateUtcMs,
+    isLawReviewDue,
+    clampCents,
+    eurToCents,
+    buildBrackets,
+    normalizeInput,
+    calculatePtPropertyTax
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  } else {
+    root.PtImtCalc = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const STORAGE_KEY = 'pt-imt-buy.state.v1';
+const LANG_KEY = 'pt-imt-buy.language';
+
+const DEFAULTS = Object.freeze({
+  taxYear: '2026',
+  territory: 'continente',
+  buyerRegime: 'jovem',
+  priceCents: 30000000, // €300,000.00
+  vptCents: 0,
+  jovemShare: 100
+});
+
+const language = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastText = el('toastText');
+const toastUndo = el('toastUndo');
+const priceInput = el('priceInput');
+const vptInput = el('vptInput');
+const workspace = document.querySelector('.workspace');
+
+let toastTimer = 0;
+let undoSnapshot = null;
+let state = { ...DEFAULTS };
+let lastResult = null;
+
+el('version').textContent = RELEASE;
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:pt-imt-buy:v002:' + LANG_KEY)); } catch {}
+
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) {
+  language.add(new Option(text.name, code));
+}
+
+function activeLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function activeMessages() {
+  return messages[activeLang()] || messages.en;
+}
+
+function hideToast() {
+  clearTimeout(toastTimer);
+  if (!toast) return;
+  toast.classList.remove('show');
+  if (toastUndo) toastUndo.hidden = true;
+  undoSnapshot = null;
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+}
+
+function showToast(message, options = {}) {
+  if (!toast || !toastText) return;
+  clearTimeout(toastTimer);
+  toastText.textContent = String(message ?? '');
+  if (options.undoState && toastUndo) {
+    undoSnapshot = { ...options.undoState };
+    toastUndo.hidden = false;
+  } else if (toastUndo) {
+    undoSnapshot = null;
+    toastUndo.hidden = true;
+  }
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(hideToast, options.durationMs ?? 2400);
+}
+
+if (toastUndo) {
+  toastUndo.onclick = () => {
+    if (!undoSnapshot) return;
+    const restored = { ...undoSnapshot };
+    hideToast();
+    applyState(restored, { syncInputs: true, save: true });
+    showToast(activeMessages().restored);
+  };
+}
+
+function formatEur(cents, alwaysDecimals = true) {
+  const eur = (Number(cents) || 0) / 100;
+  const code = activeLang();
+  const locale = code === 'pt' ? 'pt-PT' : 'en-IE';
+  const showDecimals = alwaysDecimals || Math.abs(cents % 100) !== 0;
+  return eur.toLocaleString(locale, {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: showDecimals ? 2 : 0,
+    maximumFractionDigits: showDecimals ? 2 : 0
+  });
+}
+
+function formatEurCompact(cents) {
+  return formatEur(cents, (Number(cents) || 0) % 100 !== 0);
+}
+
+function formatInputEur(cents) {
+  if (!cents || cents <= 0) return '';
+  const eur = cents / 100;
+  const hasCents = cents % 100 !== 0;
+  return eur.toLocaleString(activeLang() === 'pt' ? 'pt-PT' : 'en-US', {
+    useGrouping: false,
+    minimumFractionDigits: hasCents ? 2 : 0,
+    maximumFractionDigits: hasCents ? 2 : 0
+  });
+}
+
+const { parsePriceToCents } = window.PtImtCalc;
+
+function amountsValid() {
+  return state.priceCents > 0 && state.vptCents !== null;
+}
+
+function formatRateBps(bps) {
+  const pct = (Number(bps) || 0) / 100;
+  return Number.isInteger(pct) ? `${pct}%` : `${pct.toFixed(1).replace(/\.0$/, '')}%`;
+}
+
+function formatPct(pct) {
+  const val = Number(pct) || 0;
+  return `${val.toFixed(2)}%`;
+}
+
+function sanitizeState(raw) {
+  if (!raw || typeof raw !== 'object') return { ...DEFAULTS };
+  const next = window.PtImtCalc.normalizeInput(raw);
+  for (const key of ['priceCents', 'vptCents']) {
+    if (Object.hasOwn(raw, key) && (!Number.isInteger(raw[key]) || raw[key] < 0 ||
+        raw[key] > window.PtImtCalc.MAX_PRICE_CENTS)) next[key] = null;
+  }
+  return next;
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('archive:pt-imt-buy:v002:' + STORAGE_KEY, JSON.stringify({ schemaVersion: 1, ...state }));
+  } catch {}
+}
+
+function loadInitialState() {
+  const hash = location.hash ? location.hash.slice(1) : '';
+  if (hash) {
+    const p = new URLSearchParams(hash);
+    if (p.has('price') || p.has('year') || p.has('regime') || p.has('terr')) {
+      return sanitizeState({
+        taxYear: p.get('year') || DEFAULTS.taxYear,
+        territory: p.get('terr') || DEFAULTS.territory,
+        buyerRegime: p.get('regime') || DEFAULTS.buyerRegime,
+        priceCents: p.has('price') ? parsePriceToCents(p.get('price')) : DEFAULTS.priceCents,
+        vptCents: p.has('vpt') ? parsePriceToCents(p.get('vpt')) : 0,
+        jovemShare: p.get('share') === '50' ? 50 : 100
+      });
+    }
+  }
+  try {
+    const raw = localStorage.getItem('archive:pt-imt-buy:v002:' + STORAGE_KEY);
+    if (raw) return sanitizeState(JSON.parse(raw));
+  } catch {}
+  return { ...DEFAULTS };
+}
+
+function buildShareUrl() {
+  const base = location.protocol === 'file:'
+    ? 'https://peterkuo.github.io/pt-imt-buy/'
+    : location.origin + location.pathname;
+  const p = new URLSearchParams({
+    year: state.taxYear,
+    terr: state.territory,
+    regime: state.buyerRegime,
+    price: String(state.priceCents / 100)
+  });
+  if (state.vptCents > 0) p.set('vpt', String(state.vptCents / 100));
+  if (state.buyerRegime === 'jovem' && state.jovemShare === 50) p.set('share', '50');
+  return `${base}#${p.toString()}`;
+}
+
+function syncControls() {
+  for (const btn of document.querySelectorAll('#yearGroup .seg-btn')) {
+    btn.setAttribute('aria-checked', String(btn.dataset.year === state.taxYear));
+  }
+  for (const btn of document.querySelectorAll('#territoryGroup .seg-btn')) {
+    btn.setAttribute('aria-checked', String(btn.dataset.territory === state.territory));
+  }
+  for (const btn of document.querySelectorAll('#regimeGroup .seg-btn')) {
+    btn.setAttribute('aria-checked', String(btn.dataset.regime === state.buyerRegime));
+  }
+  for (const btn of document.querySelectorAll('.preset-row .chip-btn')) {
+    const presetCents = Number(btn.dataset.price) * 100;
+    btn.classList.toggle('is-active', presetCents === state.priceCents);
+  }
+  const halfBtn = el('halfShareToggle');
+  const halfState = el('halfShareState');
+  const isHalf = state.jovemShare === 50;
+  const t = activeMessages();
+  if (halfBtn) {
+    halfBtn.disabled = state.buyerRegime !== 'jovem';
+    halfBtn.setAttribute('aria-checked', String(isHalf && state.buyerRegime === 'jovem'));
+  }
+  if (halfState) {
+    halfState.textContent = isHalf && state.buyerRegime === 'jovem' ? t.switchOn : t.switchOff;
+  }
+}
+
+function renderResult() {
+  const t = activeMessages();
+  const invalid = !amountsValid();
+  priceInput.setAttribute('aria-invalid', String(!state.priceCents));
+  vptInput.setAttribute('aria-invalid', String(state.vptCents === null));
+  if (state.vptCents === null) el('advancedOptions').open = true;
+  for (const id of ['copySummary', 'share', 'printBtn', 'csvBtn']) el(id).disabled = invalid;
+  el('lawReviewBanner').hidden = !window.PtImtCalc.isLawReviewDue();
+  el('amountError').hidden = !invalid;
+  if (invalid) {
+    lastResult = null;
+    for (const id of ['totalTaxOutput', 'imtValue', 'isValue', 'totalWithTaxValue',
+      'effectiveRate', 'marginalRate', 'cmpJovemVal', 'cmpHppVal', 'cmpSecVal']) el(id).textContent = '—';
+    el('statusBadge').className = 'status-badge';
+    el('statusBadge').textContent = '—';
+    el('savingsBadge').hidden = true;
+    el('savingsBadge').textContent = '';
+    el('notices').replaceChildren();
+    el('breakdownBody').replaceChildren();
+    return;
+  }
+  const res = window.PtImtCalc.calculatePtPropertyTax(state);
+  lastResult = res;
+
+  // Status badge
+  const badge = el('statusBadge');
+  badge.className = 'status-badge';
+  if (state.buyerRegime === 'jovem') {
+    if (res.jovemStatus === 'exempt') {
+      badge.classList.add('is-exempt');
+      badge.textContent = t.statusExempt;
+    } else if (res.jovemStatus === 'partial') {
+      badge.classList.add('is-partial');
+      badge.textContent = t.statusPartial;
+    } else {
+      badge.classList.add('is-lost');
+      badge.textContent = t.statusLost;
+    }
+  } else if (state.buyerRegime === 'hpp') {
+    badge.classList.add('is-std');
+    badge.textContent = t.statusHpp;
+  } else {
+    badge.classList.add('is-std');
+    badge.textContent = t.statusSecondary;
+  }
+
+  el('totalTaxOutput').textContent = formatEur(res.totalTaxCents);
+  el('imtValue').textContent = formatEur(res.imtCents);
+  el('isValue').textContent = formatEur(res.isCents);
+  el('totalWithTaxValue').textContent = formatEur(res.totalOutlayCents);
+  el('effectiveRate').textContent = formatPct(res.effectiveRatePct);
+  el('marginalRate').textContent = formatRateBps(res.marginalBps);
+
+  const sav = el('savingsBadge');
+  if (state.buyerRegime === 'jovem' && res.savingsVsHppCents > 0) {
+    sav.hidden = false;
+    sav.classList.remove('is-extra');
+    sav.textContent = t.savingsBadge.replace('{amount}', formatEur(res.savingsVsHppCents));
+  } else if (state.buyerRegime === 'secondary' && res.totalTaxCents > res.comparison.hpp.totalTaxCents) {
+    const extra = res.totalTaxCents - res.comparison.hpp.totalTaxCents;
+    sav.hidden = false;
+    sav.classList.add('is-extra');
+    sav.textContent = t.extraVsHpp.replace('{amount}', formatEur(extra));
+  } else {
+    sav.hidden = true;
+  }
+
+  // Contextual notices
+  const noticesEl = el('notices');
+  noticesEl.textContent = '';
+  const capStr = formatEurCompact(res.jovemFullCapCents);
+  const partialCapStr = formatEurCompact(res.jovemPartialCapCents);
+  const noticeSpecs = [];
+  if (res.notices.includes('vpt_override')) {
+    noticeSpecs.push({ cls: 'is-warn', text: t.noticeVpt.replace('{vpt}', formatEurCompact(state.vptCents)) });
+  }
+  if (res.notices.includes('jovem_full_exempt')) {
+    noticeSpecs.push({ cls: '', text: t.noticeExempt.replaceAll('{cap}', capStr).replaceAll('{year}', state.taxYear) });
+  }
+  if (res.notices.includes('jovem_partial_exempt')) {
+    noticeSpecs.push({ cls: 'is-warn', text: t.noticePartial.replaceAll('{cap}', capStr) });
+  }
+  if (res.notices.includes('jovem_lost_cap')) {
+    noticeSpecs.push({ cls: 'is-danger', text: t.noticeLost.replaceAll('{cap}', partialCapStr) });
+  }
+  if (res.notices.includes('jovem_half_share')) {
+    noticeSpecs.push({ cls: '', text: t.noticeHalf });
+  }
+  for (const item of noticeSpecs) {
+    const div = document.createElement('div');
+    div.className = 'notice-item' + (item.cls ? ' ' + item.cls : '');
+    div.textContent = item.text;
+    noticesEl.append(div);
+  }
+
+  // Breakdown table
+  const tbody = el('breakdownBody');
+  tbody.textContent = '';
+  const addRow = (label, sliceText, rateText, taxText, rowClass = '') => {
+    const tr = document.createElement('tr');
+    if (rowClass) tr.className = rowClass;
+    const td1 = document.createElement('td');
+    td1.textContent = label;
+    const td2 = document.createElement('td');
+    td2.className = 'num';
+    td2.dir = 'ltr';
+    td2.textContent = sliceText;
+    const td3 = document.createElement('td');
+    td3.className = 'num';
+    td3.dir = 'ltr';
+    td3.textContent = rateText;
+    const td4 = document.createElement('td');
+    td4.className = 'num';
+    td4.dir = 'ltr';
+    td4.textContent = taxText;
+    tr.append(td1, td2, td3, td4);
+    tbody.append(tr);
+  };
+
+  for (const row of res.rows) {
+    let label;
+    if (row.kind === 'exempt') {
+      label = t.rowExempt.replaceAll('{cap}', capStr);
+    } else if (row.kind === 'flat') {
+      label = t.rowFlat;
+    } else if (row.kind === 'cobuyer_hpp') {
+      label = t.rowCobuyerHpp;
+    } else {
+      const fromStr = formatEurCompact(row.fromCents);
+      const toStr = row.toCents === Infinity ? '+' : formatEurCompact(row.toCents);
+      label = row.toCents === Infinity ? `> ${fromStr}` : `${fromStr} – ${toStr}`;
+    }
+    const isMuted = row.taxableCents === 0 && row.kind === 'band';
+    addRow(
+      label,
+      formatEur(row.taxableCents),
+      formatRateBps(row.rateBps),
+      formatEur(row.taxCents),
+      isMuted ? 'is-muted' : ''
+    );
+  }
+
+  addRow(t.rowImtSubtotal, '—', formatPct(res.imtEffectivePct), formatEur(res.imtCents), 'is-subtotal');
+
+  const isLabel = state.buyerRegime === 'jovem' && res.jovemStatus === 'exempt' && state.jovemShare === 100
+    ? t.rowIsExempt
+    : state.buyerRegime === 'jovem' && res.jovemStatus === 'partial' && state.jovemShare === 100
+      ? t.rowIsExcess.replaceAll('{cap}', capStr)
+      : t.rowIsRow;
+  addRow(isLabel, formatEur(res.isTaxableBaseCents), '0.8%', formatEur(res.isCents));
+  addRow(t.rowGrandTotal, formatEur(res.taxableBaseCents), formatPct(res.effectiveRatePct), formatEur(res.totalTaxCents), 'is-total');
+
+  // Comparison cards
+  el('cmpJovemVal').textContent = formatEur(res.comparison.jovem.totalTaxCents);
+  el('cmpHppVal').textContent = formatEur(res.comparison.hpp.totalTaxCents);
+  el('cmpSecVal').textContent = formatEur(res.comparison.secondary.totalTaxCents);
+  for (const cell of document.querySelectorAll('.cmp-cell')) {
+    cell.classList.toggle('is-current', cell.dataset.cmp === state.buyerRegime);
+  }
+}
+
+function applyState(nextState, { syncInputs = false, save = true } = {}) {
+  state = sanitizeState(nextState);
+  if (syncInputs && state.priceCents !== null) priceInput.value = formatInputEur(state.priceCents);
+  if (syncInputs && state.vptCents !== null) vptInput.value = formatInputEur(state.vptCents);
+  if (save) saveState();
+  syncControls();
+  renderResult();
+}
+
+function translate() {
+  const code = activeLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.appTitle;
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) {
+    el(id).setAttribute('aria-label', t[id]);
+  }
+  el('clearPrice').setAttribute('aria-label', t.clearPrice);
+  for (const node of document.querySelectorAll('[data-text]')) {
+    if (t[node.dataset.text] !== undefined) node.textContent = t[node.dataset.text];
+  }
+  const moreApps = el('moreApps');
+  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'pt-imt-buy', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  syncControls();
+  renderResult();
+}
+
+function buildSummaryText(includeUrl = false) {
+  const t = activeMessages();
+  const res = lastResult || window.PtImtCalc.calculatePtPropertyTax(state);
+  const terrLabel = state.territory === 'ilhas' ? t.terrIlhas : t.terrContinente;
+  const regimeLabel = state.buyerRegime === 'jovem'
+    ? t.regJovem
+    : state.buyerRegime === 'hpp' ? t.regHpp : t.regSecondary;
+  const body = t.shareTemplate
+    .replace('{year}', state.taxYear)
+    .replace('{terr}', terrLabel)
+    .replace('{regime}', regimeLabel)
+    .replace('{base}', formatEur(res.taxableBaseCents))
+    .replace('{imt}', formatEur(res.imtCents))
+    .replace('{is}', formatEur(res.isCents))
+    .replace('{total}', formatEur(res.totalTaxCents));
+  return includeUrl ? `${body}\n${buildShareUrl()}` : body;
+}
+
+async function copyTextWithFallback(text, okMsg) {
+  const t = activeMessages();
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(okMsg);
+      return;
+    } catch {}
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    showToast(ok ? okMsg : t.shareFailed);
+  } catch {
+    showToast(t.shareFailed);
+  }
+}
+
+function csvCell(val) {
+  const str = String(val ?? '');
+  const safe = /^[=+\-@\t\r]/.test(str) ? "'" + str : str;
+  return `"${safe.replaceAll('"', '""')}"`;
+}
+
+function exportCsv() {
+  const t = activeMessages();
+  const res = lastResult || window.PtImtCalc.calculatePtPropertyTax(state);
+  const lines = [
+    [t.colBand, t.colSlice, t.colRate, t.colTax].map(csvCell).join(',')
+  ];
+  for (const tr of el('breakdownBody').querySelectorAll('tr')) {
+    const cells = [...tr.children].map(td => csvCell(td.textContent));
+    lines.push(cells.join(','));
+  }
+  const csv = '\uFEFF' + lines.join('\r\n') + '\r\n';
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.setAttribute('href', url);
+  a.setAttribute('download', `pt-imt-${state.taxYear}-${state.buyerRegime}.csv`);
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(t.csvExported);
+}
+
+// Event bindings
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:pt-imt-buy:v002:' + LANG_KEY, choice);
+    else localStorage.removeItem('archive:pt-imt-buy:v002:' + LANG_KEY);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => {
+  if (!choice) translate();
+});
+
+el('help').onclick = () => dialog.showModal();
+
+for (const tabBtn of document.querySelectorAll('.tabs [role="tab"]')) {
+  tabBtn.onclick = () => {
+    const tab = tabBtn.dataset.tab;
+    workspace.dataset.activeTab = tab;
+    for (const btn of document.querySelectorAll('.tabs [role="tab"]')) {
+      btn.setAttribute('aria-selected', String(btn === tabBtn));
+    }
+  };
+}
+
+for (const btn of document.querySelectorAll('#yearGroup .seg-btn')) {
+  btn.onclick = () => applyState({ ...state, taxYear: btn.dataset.year });
+}
+
+for (const btn of document.querySelectorAll('#territoryGroup .seg-btn')) {
+  btn.onclick = () => applyState({ ...state, territory: btn.dataset.territory });
+}
+
+for (const btn of document.querySelectorAll('#regimeGroup .seg-btn')) {
+  btn.onclick = () => applyState({ ...state, buyerRegime: btn.dataset.regime });
+}
+
+for (const btn of document.querySelectorAll('.preset-row .chip-btn')) {
+  btn.onclick = () => {
+    const cents = Number(btn.dataset.price) * 100;
+    applyState({ ...state, priceCents: cents }, { syncInputs: true });
+  };
+}
+
+priceInput.oninput = () => {
+  applyState({ ...state, priceCents: parsePriceToCents(priceInput.value) }, { syncInputs: false });
+};
+
+priceInput.onblur = () => {
+  if (state.priceCents === null) return;
+  priceInput.value = formatInputEur(state.priceCents);
+};
+
+vptInput.oninput = () => {
+  applyState({ ...state, vptCents: vptInput.value.trim() ? parsePriceToCents(vptInput.value) : 0 }, { syncInputs: false });
+};
+
+vptInput.onblur = () => {
+  if (state.vptCents === null) return;
+  vptInput.value = formatInputEur(state.vptCents);
+};
+
+el('clearPrice').onclick = () => {
+  const prev = { ...state };
+  applyState({ ...state, priceCents: 0 }, { syncInputs: true });
+  priceInput.focus();
+  if (prev.priceCents > 0) {
+    showToast(activeMessages().clearPrice, { undoState: prev, durationMs: 3200 });
+  }
+};
+
+el('halfShareToggle').onclick = () => {
+  if (state.buyerRegime !== 'jovem') return;
+  applyState({ ...state, jovemShare: state.jovemShare === 50 ? 100 : 50 });
+};
+
+el('share').onclick = async () => {
+  if (!amountsValid()) return;
+  const t = activeMessages();
+  const url = buildShareUrl();
+  const summary = buildSummaryText(false);
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: t.appTitle, text: summary, url });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  await copyTextWithFallback(`${summary}\n${url}`, t.shareCopied);
+};
+
+el('copySummary').onclick = () => amountsValid() && copyTextWithFallback(buildSummaryText(false), activeMessages().summaryCopied);
+
+el('resetBtn').onclick = () => {
+  const prev = { ...state };
+  applyState({ ...DEFAULTS }, { syncInputs: true });
+  showToast(activeMessages().resetDone, { undoState: prev, durationMs: 3500 });
+};
+
+el('printBtn').onclick = () => amountsValid() && window.print();
+el('csvBtn').onclick = () => amountsValid() && exportCsv();
+
+// Boot
+state = loadInitialState();
+priceInput.value = formatInputEur(state.priceCents);
+vptInput.value = formatInputEur(state.vptCents);
+translate();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'pt-imt-buy-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
