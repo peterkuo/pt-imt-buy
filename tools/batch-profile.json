@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "PT-IMT-AMOUNT-001: Non-negative EUR cents up to 50,000,000.00 rejecting signs and malformed grouping",
+      "regional": true
+    },
+    "priceField": {
+      "kind": "field",
+      "basis": "PT-IMT-FIELD-PRICE-001: Invalid priceEur retracts totalTaxCents and recovers cleanly",
+      "regional": true
+    },
+    "vptField": {
+      "kind": "field",
+      "basis": "PT-IMT-FIELD-VPT-001: Invalid optional vptEur retracts totalTaxCents; empty reverts to 0",
+      "regional": true
+    },
+    "jovem2026FullCap": {
+      "kind": "boundary",
+      "basis": "PT-IMT-BOUND-2026-CAP: IMT Jovem transitions from exempt to 8% IMT + 0.8% IS excess above EUR 330,539",
+      "regional": true
+    },
+    "jovem2026CliffEdge": {
+      "kind": "boundary",
+      "basis": "PT-IMT-BOUND-2026-CLIFF: Above EUR 660,982 IMT Jovem is lost completely -> 6% flat HPP + full 0.8% IS",
+      "regional": true
+    },
+    "jovem2025FullCap": {
+      "kind": "boundary",
+      "basis": "PT-IMT-BOUND-2025-CAP: OE 2025 IMT Jovem cap at EUR 324,058",
+      "regional": true
+    },
+    "regimeComparison2026": {
+      "kind": "comparison",
+      "basis": "PT-IMT-CMP-2026: Regime comparison picks lowest total tax across IMT Jovem, Standard HPP, and Secondary",
+      "regional": true
+    }
+  }
+}

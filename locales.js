@@ -231,7 +231,7 @@ const messages = {
     "updated": "Atualização guardada. Será aplicada na próxima abertura.",
     "updateFailed": "Falha ao atualizar. Tente novamente com ligação.",
     "shareTemplate": "Impostos Compra Imóvel PT ({year} · {terr} · {regime})\nValor base: {base}\nIMT: {imt}\nImposto do Selo (0,8%): {is}\nTotal impostos: {total}",
-    "shareApp": "Compartilhar este app"
+    "shareApp": "Partilhar esta aplicação"
   }
 };
 

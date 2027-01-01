@@ -42,7 +42,9 @@
 
 ## 📥 第四層：近期討論收件區（待壓縮）
 
-（目前無未壓縮項目）
+- `2027-01-01`｜**A 軌 `calculator-kit v1.1.0` 同位取代 (`v004`)**：`calc.js` 已改為薄轉接層呼叫 `CalculatorKit.createCalculatorEngine(CalculatorDescriptor)`（單一引擎，10,200 組對拍 0 未決差異）；雙年度切換透過 `ruleSets` 半開區間 `evaluationDate`（`2025-06-01` / `2026-06-01`）選版。`LAW_META.reviewDue` 保留較嚴格的 `'2027-01-01'`（不隨換代順延至 `LAW-SPEC.md` 的 `'2027-01-15'`）。
+- `2027-01-01`｜**`history.mjs` 儲存隔離踩坑**：將 `localStorage` 物件直接當參數傳進 helper 函式會觸發 `Review storage isolation`；必須傳遞僅含 `getItem/setItem/removeItem` 且各包 `try/catch` 的 adapter 物件（同時滿足 `stability-lint` `unguarded-storage-write` 與 `history.mjs` 前綴改寫）。
+- `2027-01-01`｜**`origin/main` `v003` `helpShareApp` 回退防雷**：`help-share-batch` 新增的 `helpShareApp` 內含 `window.prompt()`（`native-dialog-api` ERROR）且 `pt.shareApp` 誤用巴西葡文，已改用 `copyTextWithFallback()`、歐洲葡文及 `file:` 固定網址。
 
 ## 領域與參考關係
 

@@ -1,0 +1,744 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "pt-imt-buy",
+  "cases": [
+    {
+      "id": "PT-IMT-2026-STD-HPP-100K",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-imt-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: CIMT Art. 17 (OE 2026)",
+        "S2: CIS Verba 1.1",
+        "LAW-SPEC Case 1"
+      ],
+      "input": {
+        "priceEur": "100000",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "hpp",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "imtCents": "0",
+        "isCents": "80000",
+        "totalTaxCents": "80000"
+      },
+      "derivation": [
+        "100,000 <= 106,346 (0% bracket) -> IMT = EUR 0.00 (0 cents)",
+        "Imposto do Selo = 100,000 * 0.008 = EUR 800.00 (80000 cents)",
+        "Total = 0 + 80000 = 80000 cents"
+      ]
+    },
+    {
+      "id": "PT-IMT-2026-STD-HPP-250K",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-imt-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: CIMT Art. 17 (OE 2026)",
+        "S2: CIS Verba 1.1",
+        "LAW-SPEC Case 2"
+      ],
+      "input": {
+        "priceEur": "250000",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "hpp",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "imtCents": "704204",
+        "isCents": "200000",
+        "totalTaxCents": "904204"
+      },
+      "derivation": [
+        "250,000 in (198,347, 330,539]: 7% * 250,000 - 10,457.96 = 17,500 - 10,457.96 = EUR 7,042.04 (704204 cents)",
+        "IS = 250,000 * 0.008 = EUR 2,000.00 (200000 cents)",
+        "Total = 704204 + 200000 = 904204 cents"
+      ]
+    },
+    {
+      "id": "PT-IMT-2026-JOVEM-300K-EXEMPT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-imt-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: DL 48-A/2024 & OE 2026",
+        "S2: CIS Verba 1.1",
+        "LAW-SPEC Case 3"
+      ],
+      "input": {
+        "priceEur": "300000",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "jovem",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "jovemStatus": "exempt",
+        "imtCents": "0",
+        "isCents": "0",
+        "totalTaxCents": "0"
+      },
+      "derivation": [
+        "300,000 <= 330,539 -> full IMT Jovem exemption",
+        "IMT = 0 cents, IS = 0 cents, Total = 0 cents"
+      ]
+    },
+    {
+      "id": "PT-IMT-2026-JOVEM-400K-PARTIAL",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-imt-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: DL 48-A/2024 & OE 2026",
+        "S2: CIS Verba 1.1",
+        "LAW-SPEC Case 4"
+      ],
+      "input": {
+        "priceEur": "400000",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "jovem",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "jovemStatus": "partial",
+        "imtCents": "555688",
+        "isCents": "55569",
+        "totalTaxCents": "611257"
+      },
+      "derivation": [
+        "Excess over 330,539 = 69,461 EUR",
+        "IMT = 69,461 * 0.08 = EUR 5,556.88 (555688 cents)",
+        "IS = round_half_up(69,461 * 0.008 = 555.688) = EUR 555.69 (55569 cents)",
+        "Total = 555688 + 55569 = 611257 cents"
+      ]
+    },
+    {
+      "id": "PT-IMT-2026-STD-HPP-800K-FLAT6",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-imt-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: CIMT Art. 17 (OE 2026)",
+        "S2: CIS Verba 1.1",
+        "LAW-SPEC Case 5"
+      ],
+      "input": {
+        "priceEur": "800000",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "hpp",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "imtCents": "4800000",
+        "isCents": "640000",
+        "totalTaxCents": "5440000"
+      },
+      "derivation": [
+        "660,982 < 800,000 <= 1,150,853 -> 6% flat rate on full value",
+        "IMT = 800,000 * 0.06 = EUR 48,000.00 (4800000 cents)",
+        "IS = 800,000 * 0.008 = EUR 6,400.00 (640000 cents); Total = 5440000 cents"
+      ]
+    },
+    {
+      "id": "PT-IMT-2026-JOVEM-700K-LOST",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-imt-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: DL 48-A/2024 & OE 2026",
+        "S2: CIS Verba 1.1"
+      ],
+      "input": {
+        "priceEur": "700000",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "jovem",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "jovemStatus": "lost",
+        "imtCents": "4200000",
+        "isCents": "560000",
+        "totalTaxCents": "4760000"
+      },
+      "derivation": [
+        "700,000 > 660,982 -> IMT Jovem eligibility lost completely",
+        "Standard HPP 6% flat IMT = 42,000.00 (4200000 cents); full 0.8% IS = 5,600.00 (560000 cents)"
+      ]
+    },
+    {
+      "id": "PT-IMT-2026-JOVEM-CAP-EDGE-330540-51",
+      "kind": "rounding-edge",
+      "origin": "historical-regression",
+      "ruleVersion": "pt-imt-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: DL 48-A/2024 & OE 2026",
+        "pt-imt-buy/tools/amount.test.mjs"
+      ],
+      "input": {
+        "priceEur": "330540.51",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "jovem",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "jovemStatus": "partial",
+        "imtCents": "12",
+        "isCents": "1",
+        "totalTaxCents": "13"
+      },
+      "derivation": [
+        "Excess = 330,540.51 - 330,539.00 = EUR 1.51 (151 cents)",
+        "IMT = round_half_up(151 * 800 / 10000 = 12.08) = 12 cents",
+        "IS = round_half_up(151 * 80 / 10000 = 1.208) = 1 cent; Total = 13 cents"
+      ]
+    },
+    {
+      "id": "PT-IMT-2026-STD-HPP-1200K-FLAT75",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-imt-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: CIMT Art. 17 (OE 2026)",
+        "S2: CIS Verba 1.1"
+      ],
+      "input": {
+        "priceEur": "1200000",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "hpp",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "imtCents": "9000000",
+        "isCents": "960000",
+        "totalTaxCents": "9960000",
+        "marginalBps": "750"
+      },
+      "derivation": [
+        "1,200,000 > 1,150,853 -> 7.5% flat rate on full value",
+        "IMT = 1,200,000 * 0.075 = EUR 90,000.00 (9000000 cents)",
+        "IS = 1,200,000 * 0.008 = EUR 9,600.00 (960000 cents); Total = 9960000 cents"
+      ]
+    },
+    {
+      "id": "PT-IMT-2026-VPT-OVERRIDE-250K",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-imt-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: CIMT Art. 12 (max(Price, VPT))",
+        "S2: CIS Verba 1.1"
+      ],
+      "input": {
+        "priceEur": "200000",
+        "vptEur": "250000",
+        "territory": "continente",
+        "buyerRegime": "hpp",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "taxableBaseCents": "25000000",
+        "vptApplied": true,
+        "totalTaxCents": "904204",
+        "totalOutlayCents": "20904204"
+      },
+      "derivation": [
+        "Taxable base = max(200,000, 250,000) = EUR 250,000 -> total tax matches 250k HPP (904204 cents)",
+        "Total outlay = purchase price 200,000 + tax 9,042.04 = EUR 209,042.04 (20904204 cents)"
+      ]
+    },
+    {
+      "id": "PT-IMT-2026-ILHAS-JOVEM-413174-EXEMPT",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-imt-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: Lei n.º 21/90 (+25% Autonomous Regions)",
+        "OE 2026"
+      ],
+      "input": {
+        "priceEur": "413174",
+        "vptEur": "0",
+        "territory": "ilhas",
+        "buyerRegime": "jovem",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "jovemStatus": "exempt",
+        "imtCents": "0",
+        "isCents": "0",
+        "totalTaxCents": "0"
+      },
+      "derivation": [
+        "Açores & Madeira 2026 cap = round(330,539 * 1.25) = EUR 413,174 -> full exemption"
+      ]
+    },
+    {
+      "id": "PT-IMT-2026-SEC-106346",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-imt-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: CIMT Art. 17 secondary table (OE 2026)",
+        "S2: CIS Verba 1.1"
+      ],
+      "input": {
+        "priceEur": "106346",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "secondary",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "imtCents": "106346",
+        "isCents": "85077",
+        "totalTaxCents": "191423"
+      },
+      "derivation": [
+        "Secondary 1st bracket 1%: 106,346 * 0.01 = EUR 1,063.46 (106346 cents)",
+        "IS = round_half_up(106,346 * 0.008 = 850.768) = EUR 850.77 (85077 cents); Total = 191423 cents"
+      ]
+    },
+    {
+      "id": "PT-IMT-2026-JOVEM-HALF-300K",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-imt-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: DL 48-A/2024 compropriedade 50%",
+        "S2: CIS Verba 1.1"
+      ],
+      "input": {
+        "priceEur": "300000",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "jovem",
+        "jovemShare": "50"
+      },
+      "expected": {
+        "jovemStatus": "exempt",
+        "imtCents": "527102",
+        "isCents": "120000",
+        "isTaxableBaseCents": "15000000",
+        "totalTaxCents": "647102"
+      },
+      "derivation": [
+        "Jovem share (100% base): IMT = 0, IS = 0",
+        "HPP share (100% base): 300,000 * 0.07 - 10,457.96 = EUR 10,542.04 (1054204 cents), IS = EUR 2,400.00 (240000 cents)",
+        "50/50 split: IMT = 527102 cents, IS = 120000 cents, Total = 647102 cents, IS base = 15000000 cents"
+      ]
+    },
+    {
+      "id": "PT-IMT-2025-JOVEM-324058-EXEMPT",
+      "kind": "boundary",
+      "origin": "historical-regression",
+      "ruleVersion": "pt-imt-2025",
+      "evaluationDate": "2025-06-01",
+      "sourceRefs": [
+        "OE 2025 Ofício-Circulado n.º 40128/2025",
+        "pt-imt-buy/tools/verify.mjs"
+      ],
+      "input": {
+        "priceEur": "324058",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "jovem",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "jovemStatus": "exempt",
+        "imtCents": "0",
+        "isCents": "0",
+        "totalTaxCents": "0",
+        "savingsVsHppCents": "1502360"
+      },
+      "derivation": [
+        "2025 cap = EUR 324,058 -> 0 IMT + 0 IS",
+        "Savings vs 2025 HPP (1,243,114 + 259,246) = 1502360 cents"
+      ]
+    },
+    {
+      "id": "PT-IMT-2025-HPP-324058",
+      "kind": "boundary",
+      "origin": "historical-regression",
+      "ruleVersion": "pt-imt-2025",
+      "evaluationDate": "2025-06-01",
+      "sourceRefs": [
+        "OE 2025 Ofício-Circulado n.º 40128/2025",
+        "pt-imt-buy/tools/verify.mjs"
+      ],
+      "input": {
+        "priceEur": "324058",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "hpp",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "imtCents": "1243114",
+        "isCents": "259246",
+        "totalTaxCents": "1502360"
+      },
+      "derivation": [
+        "38,357 * 0.02 + 51,840 * 0.05 + 129,600 * 0.07 = 767.14 + 2,592.00 + 9,072.00 = EUR 12,431.14",
+        "IS = round_half_up(324,058 * 0.008 = 2,592.464) = EUR 2,592.46; Total = 1502360 cents"
+      ]
+    },
+    {
+      "id": "PT-IMT-2025-JOVEM-400K-PARTIAL",
+      "kind": "normal",
+      "origin": "historical-regression",
+      "ruleVersion": "pt-imt-2025",
+      "evaluationDate": "2025-06-01",
+      "sourceRefs": [
+        "OE 2025 Ofício-Circulado n.º 40128/2025",
+        "pt-imt-buy/tools/verify.mjs"
+      ],
+      "input": {
+        "priceEur": "400000",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "jovem",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "jovemStatus": "partial",
+        "imtCents": "607536",
+        "isCents": "60754",
+        "totalTaxCents": "668290"
+      },
+      "derivation": [
+        "Excess = 400,000 - 324,058 = 75,942",
+        "IMT = 75,942 * 0.08 = EUR 6,075.36 (607536 cents); IS = round_half_up(607.536) = 60754 cents"
+      ]
+    },
+    {
+      "id": "PT-IMT-2025-ILHAS-JOVEM-405073-EXEMPT",
+      "kind": "boundary",
+      "origin": "historical-regression",
+      "ruleVersion": "pt-imt-2025",
+      "evaluationDate": "2025-06-01",
+      "sourceRefs": [
+        "OE 2025",
+        "Lei n.º 21/90"
+      ],
+      "input": {
+        "priceEur": "405073",
+        "vptEur": "0",
+        "territory": "ilhas",
+        "buyerRegime": "jovem",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "jovemStatus": "exempt",
+        "imtCents": "0",
+        "isCents": "0",
+        "totalTaxCents": "0"
+      },
+      "derivation": [
+        "2025 Açores & Madeira cap = round(324,058 * 1.25) = EUR 405,073 -> full exemption"
+      ]
+    },
+    {
+      "id": "PT-IMT-2025-SEC-104261",
+      "kind": "boundary",
+      "origin": "historical-regression",
+      "ruleVersion": "pt-imt-2025",
+      "evaluationDate": "2025-06-01",
+      "sourceRefs": [
+        "OE 2025 secondary table",
+        "pt-imt-buy/tools/verify.mjs"
+      ],
+      "input": {
+        "priceEur": "104261",
+        "vptEur": "0",
+        "territory": "continente",
+        "buyerRegime": "secondary",
+        "jovemShare": "100"
+      },
+      "expected": {
+        "imtCents": "104261",
+        "isCents": "83409",
+        "totalTaxCents": "187670"
+      },
+      "derivation": [
+        "104,261 * 0.01 = 104261 cents; IS = round_half_up(104,261 * 0.008 = 834.088) = 83409 cents"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "PT-IMT-AMOUNT-001: Non-negative EUR cents up to 50,000,000.00 rejecting signs and malformed grouping",
+      "digits": 2,
+      "decimal": ".",
+      "allowGrouping": true,
+      "allowSpaceGrouping": true,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "max": "5000000000",
+      "grouped": [
+        "1,234.56",
+        123456
+      ],
+      "extra": [
+        [
+          "330540.51",
+          33054051
+        ],
+        [
+          "330 540.51",
+          33054051
+        ],
+        [
+          "−450000",
+          null
+        ],
+        [
+          "1,2,3",
+          null
+        ],
+        [
+          "50000000.00",
+          5000000000
+        ],
+        [
+          "50000000.01",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "priceField": {
+        "basis": "PT-IMT-FIELD-PRICE-001: Invalid priceEur retracts totalTaxCents and recovers cleanly",
+        "field": "priceEur",
+        "outputId": "totalTaxCents",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "250000",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "−450000",
+            null
+          ],
+          [
+            "1,2,3",
+            null
+          ],
+          [
+            "50000000.01",
+            null
+          ],
+          [
+            "400000",
+            611257
+          ],
+          [
+            "250000",
+            0
+          ]
+        ]
+      },
+      "vptField": {
+        "basis": "PT-IMT-FIELD-VPT-001: Invalid optional vptEur retracts totalTaxCents; empty reverts to 0",
+        "field": "vptEur",
+        "outputId": "totalTaxCents",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          {
+            "priceEur": "200000",
+            "buyerRegime": "hpp",
+            "vptEur": "250000"
+          },
+          904204
+        ],
+        "cases": [
+          [
+            {
+              "priceEur": "200000",
+              "buyerRegime": "hpp",
+              "vptEur": "-100"
+            },
+            null
+          ],
+          [
+            {
+              "priceEur": "200000",
+              "buyerRegime": "hpp",
+              "vptEur": "1.234"
+            },
+            null
+          ],
+          [
+            {
+              "priceEur": "200000",
+              "buyerRegime": "hpp",
+              "vptEur": ""
+            },
+            514204
+          ],
+          [
+            {
+              "priceEur": "200000",
+              "buyerRegime": "hpp",
+              "vptEur": "250000"
+            },
+            904204
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "jovem2026FullCap": {
+        "basis": "PT-IMT-BOUND-2026-CAP: IMT Jovem transitions from exempt to 8% IMT + 0.8% IS excess above EUR 330,539",
+        "field": "priceEur",
+        "outputId": "totalTaxCents",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          {
+            "priceEur": "330539",
+            "buyerRegime": "jovem"
+          },
+          0
+        ],
+        "at": [
+          {
+            "priceEur": "330540",
+            "buyerRegime": "jovem"
+          },
+          9
+        ],
+        "after": [
+          {
+            "priceEur": "330540.51",
+            "buyerRegime": "jovem"
+          },
+          13
+        ]
+      },
+      "jovem2026CliffEdge": {
+        "basis": "PT-IMT-BOUND-2026-CLIFF: Above EUR 660,982 IMT Jovem is lost completely -> 6% flat HPP + full 0.8% IS",
+        "field": "priceEur",
+        "outputId": "totalTaxCents",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          {
+            "priceEur": "660981",
+            "buyerRegime": "jovem"
+          },
+          2907890
+        ],
+        "at": [
+          {
+            "priceEur": "660982",
+            "buyerRegime": "jovem"
+          },
+          2907898
+        ],
+        "after": [
+          {
+            "priceEur": "660983",
+            "buyerRegime": "jovem"
+          },
+          4494684
+        ]
+      },
+      "jovem2025FullCap": {
+        "basis": "PT-IMT-BOUND-2025-CAP: OE 2025 IMT Jovem cap at EUR 324,058",
+        "field": "priceEur",
+        "outputId": "totalTaxCents",
+        "evaluationDate": "2025-06-01",
+        "before": [
+          {
+            "priceEur": "324058",
+            "buyerRegime": "jovem"
+          },
+          0
+        ],
+        "at": [
+          {
+            "priceEur": "324059",
+            "buyerRegime": "jovem"
+          },
+          9
+        ],
+        "after": [
+          {
+            "priceEur": "324060",
+            "buyerRegime": "jovem"
+          },
+          18
+        ]
+      }
+    },
+    "comparisons": {
+      "regimeComparison2026": {
+        "basis": "PT-IMT-CMP-2026: Regime comparison picks lowest total tax across IMT Jovem, Standard HPP, and Secondary",
+        "field": "priceEur",
+        "outputId": "regimeComparison",
+        "evaluationDate": "2026-06-01",
+        "quotes": [
+          {
+            "input": {
+              "priceEur": "300000"
+            },
+            "totals": [
+              0,
+              1294204,
+              1400550
+            ]
+          },
+          {
+            "input": {
+              "priceEur": "400000"
+            },
+            "totals": [
+              611257,
+              2143665,
+              2250011
+            ]
+          },
+          {
+            "input": {
+              "priceEur": "700000"
+            },
+            "totals": [
+              4760000,
+              4760000,
+              4760000
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

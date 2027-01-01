@@ -2,6 +2,7 @@
 
 const el = id => document.getElementById(id);
 const STORAGE_KEY = 'pt-imt-buy.state.v1';
+const STORAGE_KEY_V2 = 'pt-imt-buy.state.v2';
 const LANG_KEY = 'pt-imt-buy.language';
 
 const DEFAULTS = Object.freeze({
@@ -26,6 +27,7 @@ let toastTimer = 0;
 let undoSnapshot = null;
 let state = { ...DEFAULTS };
 let lastResult = null;
+let preserveExistingV2 = false;
 
 el('version').textContent = RELEASE;
 
@@ -139,9 +141,22 @@ function sanitizeState(raw) {
   return next;
 }
 
+const storageAdapter = {
+  getItem: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  setItem: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+  removeItem: k => { try { localStorage.removeItem(k); } catch {} }
+};
+
 function saveState() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ schemaVersion: 1, ...state }));
+    const v2 = window.PtImtCalc.transformV1ToV2(state);
+    if (!preserveExistingV2) {
+      localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(v2));
+    }
+    const proj = window.PtImtCalc.projectV2ToV1(v2);
+    if (proj.lossless && proj.v1State) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(proj.v1State));
+    }
   } catch {}
 }
 
@@ -161,6 +176,11 @@ function loadInitialState() {
     }
   }
   try {
+    const mig = window.PtImtCalc.migratePtImtState(storageAdapter);
+    if (['corrupt-v2-preserved', 'invalid-v2-preserved', 'unsupported-future-schema-preserved'].includes(mig.status)) {
+      preserveExistingV2 = true;
+    }
+    if (mig.state) return sanitizeState(mig.state);
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) return sanitizeState(JSON.parse(raw));
   } catch {}
@@ -598,11 +618,13 @@ translate();
   if (!b || b.dataset.boundShareApp) return;
   b.dataset.boundShareApp = '1';
   b.addEventListener('click', async () => {
-    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const u = (location.protocol === 'http:' || location.protocol === 'https:')
+      ? (location.origin + location.pathname)
+      : 'https://peterkuo.github.io/pt-imt-buy/';
     const title = document.title || '';
     try {
       if (navigator.share) { await navigator.share({ title, url: u }); return; }
     } catch (e) { if (e && e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+    await copyTextWithFallback(u, activeMessages().shareCopied);
   });
 })();

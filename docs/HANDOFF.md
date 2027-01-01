@@ -1,5 +1,26 @@
 # pt-imt-buy 接手紀錄
 
+## v004 · Beta｜A 軌 `calculator-kit` 同位取代完成（2027-01-01）
+
+- **架構換代**：已完成 `calculator-kit v1.1.0` 單一引擎同位取代（零功能閹割）：
+  - `tools/calculator-kit/descriptor.json`（純 L1 JSON 描述檔：雙年度 `ruleSets` `pt-imt-2025` / `pt-imt-2026`、Continente + Açores/Madeira +25%、IMT Jovem / HPP / Secondary、0.8% Imposto do Selo、VPT 取大值、50% 共購分攤、`compare.cost`）
+  - `tools/oracles/index.json`（17 筆獨立手算 / 法規書 Spot Checks Oracle + 7 組 R230 探針）
+  - 編譯單庫自足產物：`calc-kit.js`、`calc-descriptor.js`、`tools/calculator-kit/calculator-kit.lock.json`、`tools/batch-profile.json`、`tools/batch-probes.mjs`
+  - `calc.js` 改為薄相容轉接層（完全呼叫 `CalculatorKit.createCalculatorEngine(DESC)`，保留全部既有 `PtImtCalc` API 與歐式金額解析器 `parsePriceToCents`）
+  - 基準封存：`v003` 原版 `calc.js` SHA256 `461A063382473889DACC1544C8EFF25E1ACDBBF738869394C232DB056D638F45` 封存於 `tools/calculator-kit/legacy-calc-baseline.cjs`
+- **三方基準合併**：已安全 rebase 到 `origin/main` `v003`（`7b7135c`，保留 `history/v002.html` 與「？」內 `helpShareApp` 按鈕）並保留本機 `docs/LAW-SPEC.md`（`R0-VERIFIED`）。
+- **順手修復**：
+  - 修復 `origin/main` `v003` `helpShareApp` 引入之 `window.prompt()`（`stability-lint` `native-dialog-api` ERROR），改用既有 `copyTextWithFallback()` 且 `file:` 協定不洩漏本機路徑；歐洲葡文修正 `pt.shareApp` 為 `"Partilhar esta aplicação"`。
+  - 修復桌機 `1280×800` 左欄 `.split-row` 過窄導致 `Mainland (Continente)` 爆框，以及 `#lawReviewBanner` 顯示時底部 `Print / A4 PDF` 與 `Export CSV` 被切半問題（現一屏全收盡）。
+- **覆核日說明**：`LAW_META.reviewDue` 嚴守既有 `'2027-01-01'`（不因換代自動順延，比 `docs/LAW-SPEC.md` 的 `'2027-01-15'` 更嚴格）；2027-01-01 起依 R130 正常顯示 `#lawReviewBanner` 黃條並維持開放試算。
+- **Parity Matrix**：2025/2026 雙年度（`preserved`）、Continente/Ilhas +25%（`preserved`）、IMT Jovem/HPP/Secondary 同列比較（`preserved`）、0.8% IS 與斷崖警示（`preserved`）、VPT 與 50% 共購（`preserved`）、嚴格歐分輸入拒負值（`preserved`）、`pt-imt-buy.state.v1`→`v2` 非破壞遷移與回退投影（`improved`）、`helpShareApp` 無 `prompt()`（`improved`）、桌機版面（`improved`）。
+- **全套驗收（`v004`）**：
+  - 三方對拍 `tools/calculator-kit/migration-differential.test.mjs`：**10,200 組**（舊引擎 × 新引擎 × 17 獨立 Oracle）**0 未決差異**、性質/變形/突變破壞測試與雙向遷移回退演練全綠。
+  - `node --test tools/verify.mjs tools/amount.test.mjs tools/calculator-kit/migration-differential.test.mjs`：**26 / 26 通過**。
+  - `node tools/verify-calc-app.mjs pt-imt-buy --require-law-spec --smoke`：**OK**（17 Oracles、7 R230 probes、`stability-lint --strict` **0 error / 0 warn**、`stability-smoke` **8/8 gates**）。
+  - 雙端 CDP 真實截圖自評（桌機 `1280×800`、手機 `390×844`、橫向 `844×390`、離線 `offline.html`、A4 `@media print`）：零溢位，評審團 2.1 自評 **94 / 100**（0 P0 / 0 P1；含 R203 最短路徑）。
+- **待辦**：每年 1 月依最新 Orçamento do Estado 更新 `descriptor.json` 新年度 `ruleSet`（2027）；實體主畫面與旋轉待實機；轉正前補齊 18 語 UI。
+
 ## v002 · Beta 房價解析與待實機
 
 [驗收範圍](../tools/test-profile.json)。房價不再剝除負號；錯誤時撤下總額、比較、級距，停用分享、複製、列印和 CSV。重開仍須更正，快選可恢復。核對 v001 儲存數字與原始憑證。實體主畫面操作與旋轉待驗。
