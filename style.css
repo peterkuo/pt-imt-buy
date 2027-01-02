@@ -881,3 +881,6 @@ footer { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1r
   }
   .disclaimer { margin-top: 10px; text-align: left; }
 }
+
+.share-result-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.share-result-bar button { min-height: 44px; padding: .45rem .9rem; }
